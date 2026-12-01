@@ -201,7 +201,8 @@ def page(path, title, description, body, depth, current="", jsonld=None, og_type
     up = "../" * depth
     url = BASE + path.strip("/") + "/"
     links = [("articles/", "Articles", "articles"), ("questions/", "Questions", "questions"),
-             ("teachers/", "For teachers", "teachers"), ("free-cards/", "Free cards", "free-cards")]
+             ("teachers/", "For teachers", "teachers"), ("free-cards/", "Free cards", "free-cards"),
+             ("daily/", "Daily", "daily")]
     top = "".join('<a class="toplink" href="%s%s"%s>%s</a>' % (up, href, ' aria-current="page"' if key == current else "", label)
                   for href, label, key in links)
     sub = "".join('<a href="%s%s">%s</a>' % (up, href, label) for href, label, _k in links)
@@ -1419,11 +1420,13 @@ def patch_home():
                      '<span class="topbar-age">Designed for ages 7–13</span>\n'
                      '      <a class="toplink" href="articles/">Articles</a>\n'
                      '      <a class="toplink" href="teachers/">For teachers</a>\n'
-                     '      <a class="toplink" href="free-cards/">Free cards</a>', "top bar")
+                     '      <a class="toplink" href="free-cards/">Free cards</a>\n'
+                     '      <a class="toplink" href="daily/">Daily</a>', "top bar")
     s = replace_once(s, '<span>The Thinking Dojo · Part of the Opportunity Intelligence Ecosystem</span>',
                      '<span>The Thinking Dojo · Part of the Opportunity Intelligence Ecosystem</span>\n'
                      '    <span class="foot-links"><a href="articles/">Articles</a><a href="questions/">Questions</a>'
                      '<a href="teachers/">For teachers</a><a href="free-cards/">Free cards</a>'
+                     '<a href="daily/">Daily</a>'
                      '<a href="questions/#ask">Contact</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></span>', "footer")
     old_lede = ('<p class="lede">Each pack includes everything in the one before it. The Coach Engine is the digital companion '
                 'and works on its own or alongside any pack.</p>')
