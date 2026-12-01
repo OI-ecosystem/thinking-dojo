@@ -1192,7 +1192,8 @@ def build_privacy():
          "browser\u2019s data removes all of this.</p>"),
         ("Information we do receive",
          "<ul><li><strong>Order details</strong> \u2014 your name, email address, country, what you bought and, for a "
-         "School Licence, the school\u2019s name. Our checkout partner passes these to us so we can deliver your files, "
+         "School Licence, the school\u2019s name, which you give at checkout or when you register the licence. Our "
+         "checkout partner passes order details to us so we can deliver your files, "
          "answer support requests and keep licence and tax records. We keep them for six years. Our lawful basis is our "
          "contract with you and our legal obligations.</li>"
          "<li><strong>Emails you send us</strong> \u2014 used only to reply to you, and kept for up to two years after "
@@ -1262,7 +1263,7 @@ def build_terms():
          "<li><strong>School Licence</strong> \u2014 covers every member of staff and every pupil at one school. It "
          "allows everything a single teacher may do, for all staff, plus storing the files on the school\u2019s own "
          "private, password-protected network or learning platform.</li></ul>"
-         "<p>For a School Licence: one licence covers one school, named at checkout, and a trust or group of schools "
+         "<p>For a School Licence: one licence covers one school, named when you buy or when you register the licence with us, and a trust or group of schools "
          "needs one licence for each school. It includes every pack and the Coach Engine available on the day you buy. "
          "Printed pages may go home with the school\u2019s own pupils. Staff who leave the school may not take copies "
          "with them.</p>"),
