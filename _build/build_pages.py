@@ -1257,8 +1257,9 @@ def build_terms():
          "<p>If you bought through another marketplace, such as Amazon, Tes, Teachers Pay Teachers or Etsy, that "
          "marketplace\u2019s own licence applies to that purchase.</p>"),
         ("3. Your licence",
-         "<p>The materials are licensed to you, not sold. We keep the copyright and all other rights in them. Your "
-         "licence has no end date, cannot be transferred, and lasts unless it ends under section 11.</p>"
+         "<p>The materials are licensed to you, not sold. We keep the copyright and all other rights in them. A "
+         "Household or Single teacher licence has no end date. A School Licence runs for as long as its annual "
+         "subscription is paid. No licence may be transferred, and any licence may end under section 11.</p>"
          "<ul><li><strong>Household</strong> \u2014 any pack bought by a parent or carer covers the adults and children "
          "living in one home. Keep copies on your own devices and print as many copies as your household needs.</li>"
          "<li><strong>Single teacher</strong> \u2014 any pack bought by a teacher, tutor or home educator covers that "
@@ -1268,7 +1269,9 @@ def build_terms():
          "allows everything a single teacher may do, for all staff, plus storing the files on the school\u2019s own "
          "private, password-protected network or learning platform.</li></ul>"
          "<p>For a School Licence: one licence covers one school, named when you buy or when you register the licence with us, and a trust or group of schools "
-         "needs one licence for each school. It includes every pack and the Coach Engine available on the day you buy. "
+         "needs one licence for each school. It is an annual subscription, renewing each year until you cancel, and it "
+         "includes every pack and the Coach Engine available while it is running. If the subscription ends, the school "
+         "must stop using the materials and delete its copies. Pages already printed and given to pupils may be kept. "
          "Printed pages may go home with the school\u2019s own pupils. Staff who leave the school may not take copies "
          "with them.</p>"),
         ("4. What nobody may do",
@@ -1281,14 +1284,14 @@ def build_terms():
          "<li>reproduce the materials, in whole or in part, in resources or products that you distribute</li>"
          "<li>use the name The Thinking Dojo in a way that suggests we endorse you or that you are part of us</li></ul>"),
         ("5. The Coach Engine",
-         "<p>The Coach Engine is a file that runs in a web browser. One purchase gives permanent use under your "
-         "licence.</p>"
+         "<p>The Coach Engine is a file that runs in a web browser. Your purchase gives use under your licence, for as "
+         "long as that licence runs.</p>"
          "<ul><li><strong>Devices:</strong> a household may use it on any devices in the home, a teacher on the devices "
          "they teach with, and a school on the school\u2019s own devices.</li>"
          "<li><strong>Answers and progress:</strong> stored only in the browser on the device being used. We cannot "
          "see, move or recover them.</li>"
          "<li><strong>Access keys:</strong> if your copy came with a key, that key is personal to your licence and must "
-         "not be shared. Keys already issued keep working.</li>"
+         "not be shared. Keys already issued keep working for as long as the licence they belong to runs.</li>"
          "<li><strong>Browsers:</strong> we aim to keep the Coach Engine working in current versions of the main "
          "browsers. We cannot promise it will work on every device or after every future browser change.</li></ul>"),
         ("6. Free materials",
