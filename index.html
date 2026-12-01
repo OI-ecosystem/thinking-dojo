@@ -234,6 +234,13 @@
   .plan-note { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--ink-3); font-size: 15px; font-weight: 500; }
   @media (max-width: 1040px) { .plans { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 580px) { .plans { grid-template-columns: 1fr; } }
+  .daily-band { background: var(--card); border-radius: 20px; box-shadow: 0 0 0 1px var(--line); padding: 26px 28px; display: grid; grid-template-columns: 1fr auto; gap: 18px 40px; align-items: center; }
+  .daily-band .eyebrow { color: var(--ink-2); }
+  .daily-band h2 { font-size: 30px; margin: 6px 0 8px; }
+  .daily-band p { color: var(--ink-2); font-size: 16px; max-width: 42em; }
+  .daily-belts { display: flex; gap: 7px; margin-top: 14px; }
+  .daily-belts span { width: 15px; height: 15px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+  @media (max-width: 760px) { .daily-band { grid-template-columns: 1fr; } }
   .bundle { margin-top: 18px; background: var(--card); border-radius: 20px; box-shadow: 0 0 0 1px var(--line); padding: 26px 28px; display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; align-items: center; }
   .bundle-main { display: grid; gap: 10px; justify-items: start; }
   .bundle-price { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
@@ -517,6 +524,23 @@
           <div class="phone-frame"><video src="tour-system.mp4" poster="tour-system-poster.jpg" muted loop playsinline preload="metadata" controls aria-label="Tour: the progress system, thinking cards and belt packs"></video></div>
           <figcaption>Cards and belt packs</figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY -->
+  <section class="section" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="daily-band">
+        <div>
+          <p class="eyebrow">Free, every day</p>
+          <h2>The Thinking Dojo Daily</h2>
+          <p>One calm challenge a day. A different belt each day of the week, nothing to mark, and mostly off the screen.</p>
+          <div class="daily-belts" aria-hidden="true">
+            <span style="background:var(--white-belt)"></span><span style="background:var(--yellow)"></span><span style="background:var(--orange)"></span><span style="background:var(--green)"></span><span style="background:var(--blue)"></span><span style="background:var(--brown)"></span><span style="background:var(--black)"></span>
+          </div>
+        </div>
+        <a class="btn btn-ghost" href="daily/">See today’s challenge</a>
       </div>
     </div>
   </section>
