@@ -23,7 +23,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL = "hello@alpha333.org"
 LINKEDIN = "https://www.linkedin.com/in/oisuite/"
 FOUNDER = "Garry Short"
-OPERATOR = "SIGNAL333 Ventures"
+COMPANY = "Psinamic Ltd"
+COMPANY_NO = "10461403"
+COMPANY_ADDRESS = "71-75 Shelton Street, Covent Garden, London, WC2H 9JQ"
+LEGAL_UPDATED = "2026-12-01"
+LEGAL_UPDATED_HUMAN = "1 December 2026"
+COMPANY_LINE = ("The Thinking Dojo is a trading name of %s. Registered in England and Wales, "
+                "company number %s. Registered office: %s." % (COMPANY, COMPANY_NO, COMPANY_ADDRESS))
 
 # The seven belts, copied from index.html. Card questions are the ones shown publicly there.
 BELTS = [
@@ -147,6 +153,7 @@ p{margin:0}
 footer{padding-block:36px 44px;border-top:1px solid var(--line)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--ink-3);font-size:14.5px}
 .foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-legal{flex-basis:100%;font-size:13.5px}
 .foot-links a{font-weight:600;color:var(--ink-2);padding:8px 0}
 .badge{display:inline-flex;align-items:center;background:#1B2340;color:#fff;font-weight:700;font-size:13px;padding:6px 11px;border-radius:6px;text-decoration:none}
 .badge em{color:#E4B84A;font-style:italic}
@@ -240,13 +247,15 @@ def page(path, title, description, body, depth, current="", jsonld=None, og_type
     <span>The Thinking Dojo · For children aged 7–13</span>
     <span class="foot-links"><a href="{up}">Home</a>{foot}</span>
     <span class="badge">B-<em>Useful</em></span>
+    <span class="foot-legal">{company}</span>
   </div>
 </footer>
 {goat}
 </body>
 </html>
 """.format(title=esc(title), desc=esc(description), url=url, base=BASE, fonts=FONTS, css=CSS, ld=ld,
-           up=up or "./", top=top, sub=sub, body=body, foot=foot, goat=GOAT, og_type=og_type, extra_head=extra_head)
+           up=up or "./", top=top, sub=sub, body=body, foot=foot, goat=GOAT, og_type=og_type, extra_head=extra_head,
+           company=esc(COMPANY_LINE))
     out_dir = os.path.join(ROOT, path)
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
@@ -510,7 +519,7 @@ ARTICLES = [
 <ul>
 <li><strong>Pick the moment.</strong> The school gate is the worst place. Try the car, the dinner table or bedtime. Many children talk more easily side by side than face to face.</li>
 <li><strong>Ask once, then wait.</strong> Don’t rephrase it three times.</li>
-<li><strong>Don’t turn the answer into a lesson.</strong> If they say a friend was left out, hold back from what they should have done about it. Describing comes first. The Dojo puts it this way: your child describes what actually happened before deciding what it means.</li>
+<li><strong>Don’t turn the answer into a lesson.</strong> If they say a friend was left out, hold back from what they should have done about it. Describing comes first. The Thinking Dojo puts it this way: your child describes what actually happened before deciding what it means.</li>
 </ul>
 
 <h2>A game that builds noticing</h2>
@@ -537,7 +546,7 @@ ARTICLES = [
 <h2>Let them find the pattern</h2>
 <p>This card comes from the Yellow Belt, which trains pattern-spotting:</p>
 <span class="ask"><small>Yellow Belt · Pattern</small>What usually happens when you are in a rush?</span>
-<p>Ask it at a calm time, never in the middle of the mistake. The Dojo’s own example of this skill at home is a child who spots that mornings go wrong on the days they rush.</p>
+<p>Ask it at a calm time, never in the middle of the mistake. The Thinking Dojo’s own example of this skill at home is a child who spots that mornings go wrong on the days they rush.</p>
 <p>Take whatever they give you. “I forget my PE kit” is a real pattern, and they found it.</p>
 
 <h2>Then ask one planning question</h2>
@@ -565,7 +574,7 @@ ARTICLES = [
 <p>How to spend pocket money. Which club to try. What to do with a free Saturday morning. These are good practice because being wrong costs very little.</p>
 
 <h2>Step one: name the options</h2>
-<p>Many poor choices come from only seeing one option. The Dojo describes this skill at home as a child who names two or three options before picking one.</p>
+<p>Many poor choices come from only seeing one option. The Thinking Dojo describes this skill at home as a child who names two or three options before picking one.</p>
 <p>So before anything else, ask “what else could you do?” until there are at least two.</p>
 
 <h2>Step two: look ahead</h2>
@@ -598,7 +607,7 @@ ARTICLES = [
 <p>“We lost 3–1 and I missed a tackle in the second half” is a description. “I was rubbish” is a verdict. You can learn from the first one. If you get the verdict, ask again for what actually happened.</p>
 
 <h2>Then ask the review question</h2>
-<p>This is a Brown Belt card. The Dojo describes the skill as understanding what happened and beginning to learn from outcomes.</p>
+<p>This is a Brown Belt card. The Thinking Dojo describes the skill as understanding what happened and beginning to learn from outcomes.</p>
 <span class="ask"><small>Brown Belt · Review</small>What would you do differently next time?</span>
 <p>Ask for one thing. One change is something a child can carry into the next match or the next test.</p>
 
@@ -949,7 +958,7 @@ def build_teachers():
 <div class="wrap layout">
   <div class="prose">
     <h2 style="margin-top:0">What it gives a class</h2>
-    <p>Most pupils are told to “think about it” without being shown the steps. The Dojo names seven steps and puts them in order: Notice, Pattern, Choice, Plan, Act, Review, and thinking independently.</p>
+    <p>Most pupils are told to “think about it” without being shown the steps. The Thinking Dojo names seven steps and puts them in order: Notice, Pattern, Choice, Plan, Act, Review, and thinking independently.</p>
     <p>The Plan, Act and Review steps line up closely with planning, monitoring and evaluating, which is how the Education Endowment Foundation describes metacognitive strategies. The EEF’s Toolkit puts the average impact of those approaches at eight months of additional progress, and notes that this can be difficult to achieve in practice. <a href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/metacognition-and-self-regulation" rel="noopener">Read the EEF’s summary</a>.</p>
 
     <h2>Six places a card fits into the day</h2>
@@ -963,7 +972,7 @@ def build_teachers():
     </ul>
 
     <h2>How it stays low-stakes</h2>
-    <p>The Dojo has no scores, no tests and no pass mark. Pupils move up a belt when they use the next skill without prompting. The Thinking Progress Chart describes each belt in one plain sentence, so you can place a pupil by listening to them.</p>
+    <p>The Thinking Dojo has no scores, no tests and no pass mark. Pupils move up a belt when they use the next skill without prompting. The Thinking Progress Chart describes each belt in one plain sentence, so you can place a pupil by listening to them.</p>
 
     <h2>Where to start</h2>
     <p><a href="../free-cards/">Print the seven free cards</a> and use one a day for a week. If it works for your class, the Workbook introduces all seven belts step by step, and the Starter System adds the story series, the printable card packs for every belt and the chart.</p>
@@ -1126,7 +1135,7 @@ def build_event_sheets():
 
 # ---------------------------------------------------------------- privacy and terms
 
-def legal_page(path, title, description, lede, sections):
+def legal_page(path, title, description, lede, sections, date=None):
     inner = "".join("<h2>%s</h2>%s" % (h, b) for h, b in sections)
     body = """
 <section class="page-head">
@@ -1137,86 +1146,208 @@ def legal_page(path, title, description, lede, sections):
     <p class="meta">Last updated {date}</p>
   </div>
 </section>
-<div class="wrap"><div class="prose legal">{inner}</div></div>""".format(title=title, lede=lede, date=PUBLISHED_HUMAN, inner=inner)
+<div class="wrap"><div class="prose legal">{inner}</div></div>""".format(title=title, lede=lede, date=date or PUBLISHED_HUMAN, inner=inner)
     return page(path, title, description, body, 1)
 
 
 def build_privacy():
     mail = '<a href="mailto:%s">%s</a>' % (EMAIL, EMAIL)
+    who = ("<p>The Thinking Dojo is a trading name of " + COMPANY + ", a company registered in England and Wales, "
+           "company number " + COMPANY_NO + ". Our registered office is " + COMPANY_ADDRESS + ".</p>"
+           "<p>" + COMPANY + " is the controller of the personal information described on this page. "
+           "You can reach us at " + mail + ".</p>")
     sections = [
-        ("Who we are",
-         "<p>The Thinking Dojo is run by %s in the United Kingdom. You can reach us at %s.</p>"
-         "<p>This policy covers this website and purchases made through it.</p>" % (OPERATOR, mail)),
-        ("The short version",
-         "<ul><li>This website has no accounts and no sign-up forms.</li>"
-         "<li>This website sets no cookies.</li>"
-         "<li>There is no advertising and there are no advertising trackers.</li>"
-         "<li>We do not knowingly collect information from children through this website.</li>"
-         "<li>Your child’s Coach Engine answers stay on your own device.</li></ul>"),
+        ("For children: the short version",
+         "<ul><li>We do not know who you are. You never have to tell us your name.</li>"
+         "<li>There are no accounts, no adverts, and nothing that follows you around the internet.</li>"
+         "<li>The Thinking Dojo Daily does not save anything.</li>"
+         "<li>If you use the Coach Engine, your answers stay on your own tablet, phone or computer. We never see them.</li>"
+         "<li>If you want to ask us something, ask a grown-up to send the email for you.</li></ul>"),
+        ("Who we are", who),
+        ("What this website does not do",
+         "<ul><li>It has no accounts and no logins.</li>"
+         "<li>It shows no advertising and uses no advertising trackers.</li>"
+         "<li>It sets no cookies of its own.</li>"
+         "<li>It does no profiling and makes no automated decisions about anyone.</li>"
+         "<li>It does not ask children for any personal information.</li></ul>"),
         ("Counting visits",
-         "<p>We count page views with GoatCounter, a privacy-focused analytics service. It uses no cookies and stores nothing in your browser. "
-         "It records the page viewed, the site you came from, your browser type, your screen size and your approximate location, such as your country. "
-         "We use this only to see which pages are read.</p>"),
+         "<p>We count page views with GoatCounter, a privacy-focused analytics service. It uses no cookies and stores "
+         "nothing in your browser. It records the page viewed, the site you came from, your browser type, your screen "
+         "size and your approximate location, such as your country. The count passes through a relay that we run on "
+         "Cloudflare. We use this only to see which pages are read.</p>"),
         ("Fonts",
-         "<p>The typefaces on this website load from Google Fonts. To send them, Google’s servers receive your device’s IP address, as any web server does.</p>"),
-        ("When you buy",
-         "<p>Checkout is run by Lemon Squeezy, which acts as the merchant of record. Lemon Squeezy takes your payment and handles tax and receipts. We never see your card details.</p>"
-         "<p>We receive your name, your email address and what you bought, so that we can deliver your purchase and help if something goes wrong. Lemon Squeezy’s own privacy policy applies to the checkout.</p>"),
-        ("When you email us",
-         "<p>If you email us, we use your address and your message only to reply to you.</p>"),
-        ("Children",
-         "<p>This website is written for parents, teachers and home educators. The free cards and the printed packs are used on paper and send nothing to us.</p>"),
+         "<p>The typefaces on this website load from Google Fonts. To send them, Google\u2019s servers receive your "
+         "device\u2019s IP address, as any web server does.</p>"),
+        ("The Thinking Dojo Daily",
+         "<p>The daily puzzle runs entirely in your browser. It does not ask for a name and it does not save anything. "
+         "Your answers are not sent to us.</p>"),
         ("The Coach Engine",
-         "<p>The Coach Engine is a file that runs in the web browser on your own device. It does not send your child’s answers to us or to anyone else, and we cannot see them. It needs no internet connection once it is open.</p>"
-         "<p>Answers are held only for the session in progress. At the end of a session you can export a text summary to keep. If you do not, the answers are not kept.</p>"
-         "<p>The Coach Engine remembers which belts have been completed in the browser’s storage on that device. It also stores the date it was unlocked and a shortened reference to your access key. Clearing the browser’s data removes all of this.</p>"),
-        ("How long we keep information",
-         "<p>We keep order details for as long as we need them to support your purchase and to meet our legal duties. We keep emails for as long as we need them to deal with your question.</p>"),
+         "<p>The Coach Engine is a file that runs in the web browser on your own device. It does not send your "
+         "child\u2019s answers to us or to anyone else, and we cannot see them. It needs no internet connection once "
+         "it is open.</p>"
+         "<p>Answers are held only for the session in progress. At the end of a session you can export a text summary "
+         "to keep. If you do not, the answers are not kept.</p>"
+         "<p>The Coach Engine remembers which belts have been completed, in the browser\u2019s storage on that device. "
+         "It also stores the date it was unlocked and a shortened reference to your access key. Clearing the "
+         "browser\u2019s data removes all of this.</p>"),
+        ("Information we do receive",
+         "<ul><li><strong>Order details</strong> \u2014 your name, email address, country, what you bought and, for a "
+         "School Licence, the school\u2019s name, which you give at checkout or when you register the licence. Our "
+         "checkout partner passes order details to us so we can deliver your files, "
+         "answer support requests and keep licence and tax records. We keep them for six years. Our lawful basis is our "
+         "contract with you and our legal obligations.</li>"
+         "<li><strong>Emails you send us</strong> \u2014 used only to reply to you, and kept for up to two years after "
+         "our last reply unless the email relates to an order. Our lawful basis is our legitimate interest in replying "
+         "to people who contact us.</li>"
+         "<li><strong>Technical logs</strong> \u2014 our web host automatically records an IP address, browser type, the "
+         "page requested and the time. These keep the site running and secure, and we do not use them to identify "
+         "anyone. Our lawful basis is our legitimate interest in a working, safe website.</li></ul>"
+         "<p>We never see or store your card details.</p>"),
+        ("Who else handles information",
+         "<ul><li><strong>Checkout partners:</strong> Lemon Squeezy and Stripe. They take payment, handle tax and send "
+         "receipts under their own privacy policies. Checkout happens on their pages, which may use their own cookies.</li>"
+         "<li><strong>Web host:</strong> GitHub, which hosts this website.</li>"
+         "<li><strong>Visit counting:</strong> GoatCounter, reached through a relay we run on Cloudflare.</li>"
+         "<li><strong>Fonts:</strong> Google Fonts.</li>"
+         "<li><strong>Email provider:</strong> the company that runs our mailbox.</li></ul>"
+         "<p>Some of these companies are based in, or store information in, the United States. Where information leaves "
+         "the UK, it is protected by safeguards approved under UK law.</p>"
+         "<p>We never sell personal information, and we never share it for advertising.</p>"),
+        ("Children",
+         "<p>The Thinking Dojo is designed for ages 7\u201313, used alongside a parent, carer or teacher. Only adults "
+         "aged 18 or over may buy.</p>"
+         "<p>A child can use every free page on this site without giving us any information. If a child does send us "
+         "personal information, for example by email, we use it only to answer the message and then delete it.</p>"
+         "<p>We designed this site to follow the Information Commissioner\u2019s Children\u2019s Code.</p>"),
         ("Your rights",
-         "<p>Under UK data protection law you can ask for a copy of the information we hold about you, ask us to correct it, or ask us to delete it. Email %s.</p>"
-         "<p>If you are unhappy with how we have handled your information, you can complain to the Information Commissioner’s Office at <a href=\"https://ico.org.uk/\" rel=\"noopener\">ico.org.uk</a>.</p>" % mail),
-        ("Changes",
-         "<p>If we change this policy, we will update this page and the date at the top.</p>"),
+         "<p>Under UK data protection law you can ask us to give you a copy of the information we hold about you, "
+         "correct it, delete it, stop or limit how we use it, or send it to you in a form you can pass to someone "
+         "else. Email %s. There is no charge, and we reply within one month.</p>" % mail),
+        ("Complaints",
+         "<p>If you are unhappy with how we have handled your information, please tell us first at %s. We will "
+         "acknowledge your complaint within 30 days.</p>"
+         "<p>You can also complain to the Information Commissioner\u2019s Office at "
+         "<a href=\"https://ico.org.uk/make-a-complaint/\" rel=\"noopener\">ico.org.uk/make-a-complaint</a> "
+         "or on 0303 123 1113.</p>" % mail),
+        ("Changes to this page",
+         "<p>If anything here changes, we will update this page and its date. If we ever add a feature that collects "
+         "information, we will describe it here before it goes live.</p>"),
     ]
     return legal_page("privacy", "Privacy policy",
-                      "What the Thinking Dojo website collects and what it doesn’t: no accounts, no cookies and no advertising trackers.",
-                      "What this website collects, and what it doesn’t.", sections)
-
-
+                      "What the Thinking Dojo website collects and what it doesn\u2019t: no accounts, no advertising "
+                      "trackers, and Coach Engine answers that never leave your device.",
+                      "What this website collects, and what it doesn\u2019t.", sections,
+                      date=LEGAL_UPDATED_HUMAN)
 def build_terms():
     mail = '<a href="mailto:%s">%s</a>' % (EMAIL, EMAIL)
     sections = [
-        ("Who we are",
-         "<p>The Thinking Dojo is run by %s in the United Kingdom. You can reach us at %s.</p>" % (OPERATOR, mail)),
-        ("What you are buying",
-         "<p>The Workbook, Starter System and Complete System are digital downloads. You get access to your files straight after purchase. "
-         "The Coach Engine is a file that opens in a web browser on iPhone, iPad and desktop.</p>"),
-        ("Paying",
-         "<p>Checkout is handled by Lemon Squeezy, which acts as the merchant of record for your purchase. Lemon Squeezy’s buyer terms apply to the payment.</p>"),
-        ("How you may use it",
-         "<ul><li>You may use what you buy with the children in your own household.</li>"
-         "<li>If you are a teacher, you may use it with your own class.</li>"
-         "<li>You may print as many copies as you need for those uses.</li>"
-         "<li>The Coach Engine is sold with a single-user licence.</li>"
-         "<li>Please do not resell the files, republish them or share them publicly.</li></ul>"),
-        ("The free cards and articles",
-         "<p>The free cards and the articles on this website are free to read, print and use at home or in your classroom. Please do not republish them as your own.</p>"),
-        ("If something is wrong",
-         "<p>If a file will not open, is faulty or is not what this website described, email %s. We will fix it, replace it or arrange a refund.</p>"
-         "<p>Nothing in these terms affects your legal rights as a consumer.</p>" % mail),
-        ("What the Thinking Dojo is, and is not",
-         "<p>The Thinking Dojo is an educational resource for building thinking habits. It is not a medical, psychological or therapeutic service, and we cannot promise a particular result for any child.</p>"),
-        ("Ownership",
-         "<p>The Thinking Dojo name, the belt system, the cards, the stories and all other materials belong to us. Buying a pack gives you the right to use it as described above.</p>"),
-        ("Law",
-         "<p>These terms are governed by the law of England and Wales.</p>"),
-        ("Changes",
-         "<p>If we change these terms, we will update this page and the date at the top.</p>"),
+        ("1. Who we are",
+         "<p>The Thinking Dojo is a trading name of " + COMPANY + ", a company registered in England and Wales, "
+         "company number " + COMPANY_NO + ". Our registered office is " + COMPANY_ADDRESS + ". Our email address is "
+         + mail + ".</p><p>In these terms, \u201cwe\u201d and \u201cus\u201d mean " + COMPANY + ".</p>"),
+        ("2. What these terms cover",
+         "<p>These terms cover every product of The Thinking Dojo sold through this website: the Workbook, the Starter "
+         "System, the Complete System, the Coach Engine, the Complete System + Coach Engine bundle and the School "
+         "Licence. They also cover the free cards and The Thinking Dojo Daily.</p>"
+         "<p>By buying, downloading or using any of these, you agree to these terms. You must be 18 or over to buy.</p>"
+         "<p>If you bought through another marketplace, such as Amazon, Tes, Teachers Pay Teachers or Etsy, that "
+         "marketplace\u2019s own licence applies to that purchase.</p>"),
+        ("3. Your licence",
+         "<p>The materials are licensed to you, not sold. We keep the copyright and all other rights in them. Your "
+         "licence has no end date, cannot be transferred, and lasts unless it ends under section 11.</p>"
+         "<ul><li><strong>Household</strong> \u2014 any pack bought by a parent or carer covers the adults and children "
+         "living in one home. Keep copies on your own devices and print as many copies as your household needs.</li>"
+         "<li><strong>Single teacher</strong> \u2014 any pack bought by a teacher, tutor or home educator covers that "
+         "one adult and the pupils they personally teach. Use it with your own class, show it on your classroom screen, "
+         "and print as many copies as your own pupils need.</li>"
+         "<li><strong>School Licence</strong> \u2014 covers every member of staff and every pupil at one school. It "
+         "allows everything a single teacher may do, for all staff, plus storing the files on the school\u2019s own "
+         "private, password-protected network or learning platform.</li></ul>"
+         "<p>For a School Licence: one licence covers one school, named when you buy or when you register the licence with us, and a trust or group of schools "
+         "needs one licence for each school. It includes every pack and the Coach Engine available on the day you buy. "
+         "Printed pages may go home with the school\u2019s own pupils. Staff who leave the school may not take copies "
+         "with them.</p>"),
+        ("4. What nobody may do",
+         "<p>Whichever licence you hold, you may not:</p>"
+         "<ul><li>give, forward or email the files, or a Coach Engine access key, to anyone outside your licence, "
+         "including colleagues, other schools and parent groups</li>"
+         "<li>upload the files to any public website, social media page, shared drive or resource-sharing site</li>"
+         "<li>sell, rent or give away the materials, or include them in anything you sell or give away</li>"
+         "<li>remove or change any copyright notice or watermark</li>"
+         "<li>reproduce the materials, in whole or in part, in resources or products that you distribute</li>"
+         "<li>use the name The Thinking Dojo in a way that suggests we endorse you or that you are part of us</li></ul>"),
+        ("5. The Coach Engine",
+         "<p>The Coach Engine is a file that runs in a web browser. One purchase gives permanent use under your "
+         "licence.</p>"
+         "<ul><li><strong>Devices:</strong> a household may use it on any devices in the home, a teacher on the devices "
+         "they teach with, and a school on the school\u2019s own devices.</li>"
+         "<li><strong>Answers and progress:</strong> stored only in the browser on the device being used. We cannot "
+         "see, move or recover them.</li>"
+         "<li><strong>Access keys:</strong> if your copy came with a key, that key is personal to your licence and must "
+         "not be shared. Keys already issued keep working.</li>"
+         "<li><strong>Browsers:</strong> we aim to keep the Coach Engine working in current versions of the main "
+         "browsers. We cannot promise it will work on every device or after every future browser change.</li></ul>"),
+        ("6. Free materials",
+         "<p>The free cards, the articles and The Thinking Dojo Daily are free to use at home or in your own classroom. "
+         "You may print the free cards as often as you need. You may not sell them or republish them elsewhere.</p>"),
+        ("7. Purchases made before " + LEGAL_UPDATED_HUMAN,
+         "<p>If you bought before this date, whatever our website allowed when you bought still applies to that "
+         "purchase. That includes using a pack with a whole class.</p>"),
+        ("8. Buying, delivery and cancelling",
+         "<ul><li><strong>Price:</strong> prices are in pounds sterling. The checkout page shows the full amount, "
+         "including any tax, before you pay.</li>"
+         "<li><strong>Payment:</strong> payment is taken by our checkout partners, Lemon Squeezy or Stripe. For some "
+         "products the checkout partner is the seller of record and resells the product to you on our behalf. The "
+         "checkout page tells you who you are paying, and that partner\u2019s buyer terms apply to the payment. These "
+         "terms always govern your licence.</li>"
+         "<li><strong>Delivery:</strong> every product is digital and is delivered by download straight after payment. "
+         "Nothing is posted.</li>"
+         "<li><strong>Cancelling:</strong> consumers normally have 14 days to cancel an online purchase. Because our "
+         "products are delivered instantly, the checkout asks you to agree to immediate delivery and to acknowledge "
+         "that you lose the right to cancel once delivery starts.</li>"
+         "<li><strong>Schools and businesses:</strong> there is no statutory right to cancel.</li></ul>"),
+        ("9. Refunds and faults",
+         "<p>We do not give refunds once a product has been delivered.</p>"
+         "<p>This does not affect your legal rights. If a file is faulty, is not as described, or never arrives, email "
+         "%s. We will repair or replace it. If we cannot do that within a reasonable time, you are entitled to a price "
+         "reduction or a refund.</p>"
+         "<p>Our checkout partners may also issue refunds under their own policies.</p>" % mail),
+        ("10. What The Thinking Dojo is and is not",
+         "<p>The Thinking Dojo is an educational aid for children aged 7\u201313, designed to be used with a parent, "
+         "carer or teacher. It is not a test, an assessment, a diagnosis or therapy, and it does not replace "
+         "professional advice.</p>"
+         "<p>Every child is different. We do not promise any particular result. An adult should supervise a "
+         "child\u2019s use of the Coach Engine and The Thinking Dojo Daily.</p>"),
+        ("11. If these terms are broken",
+         "<p>If you share, resell or publish the materials in breach of these terms, your licence ends automatically. "
+         "You must then stop using the materials and delete every copy. No refund is due, and we may claim for the loss "
+         "caused.</p>"
+         "<p>A school found using a household or single-teacher copy across its staff must buy a School Licence.</p>"),
+        ("12. Our responsibility to you",
+         "<p>Nothing in these terms limits our liability for death or personal injury caused by our negligence, for "
+         "fraud, or for anything else the law does not allow us to limit. Nothing in these terms affects a "
+         "consumer\u2019s statutory rights.</p>"
+         "<p><strong>If you are a consumer:</strong> we are responsible for loss that is a foreseeable result of our "
+         "breaking these terms or failing to use reasonable care. If faulty digital content from us damages your device "
+         "or other digital content because we did not use reasonable care, we will repair the damage or pay "
+         "compensation. We are not responsible for business losses.</p>"
+         "<p><strong>If you are a school or business:</strong> our total liability for any purchase is limited to the "
+         "price paid for it. We are not liable for loss of profit, loss of data or indirect loss. All terms implied by "
+         "law are excluded as far as the law allows.</p>"),
+        ("13. Changes to these terms",
+         "<p>We may update these terms. The version in force on the day you bought applies to that purchase. The date "
+         "at the top shows when this version took effect.</p>"),
+        ("14. Law and courts",
+         "<p>These terms are governed by the law of England and Wales. Disputes go to the courts of England and Wales. "
+         "A consumer living in Scotland or Northern Ireland may also use the courts there.</p>"),
+        ("15. Contact",
+         "<p>Email " + mail + ", or write to " + COMPANY + ", " + COMPANY_ADDRESS + ".</p>"),
     ]
     return legal_page("terms", "Terms of use",
-                      "The terms for buying and using the Thinking Dojo: what you get, how you may use it at home or in class, and what to do if something is wrong.",
-                      "Plain terms for buying and using the Thinking Dojo.", sections)
-
+                      "The terms for buying and using the Thinking Dojo: what your licence covers at home, in one "
+                      "classroom or across a school, delivery, refunds and your legal rights.",
+                      "What your licence covers, and what to do if something is wrong.", sections,
+                      date=LEGAL_UPDATED_HUMAN)
 
 # ---------------------------------------------------------------- homepage and sitemap
 
@@ -1302,6 +1433,8 @@ def patch_home():
 
 # Pages added or changed after the first publication date carry their own date here.
 LASTMOD = {
+    "privacy/": LEGAL_UPDATED,
+    "terms/": LEGAL_UPDATED,
     "articles/": "2026-11-16",
     "articles/three-questions-for-anti-bullying-week/": "2026-11-16",
     "free-cards/": "2026-11-16",
