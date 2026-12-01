@@ -18,6 +18,9 @@ import sys
 
 BASE = "https://thinkingdojo.co.uk/"
 PUBLISHED = "2026-11-15"
+# The Thinking Dojo Daily is a hand-maintained page at daily/index.html, not generated
+# here. It is listed in the sitemap so search engines find it.
+DAILY_PUBLISHED = "2026-12-01"
 PUBLISHED_HUMAN = "15 November 2026"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL = "hello@alpha333.org"
@@ -1435,6 +1438,7 @@ def patch_home():
 LASTMOD = {
     "privacy/": LEGAL_UPDATED,
     "terms/": LEGAL_UPDATED,
+    "daily/": DAILY_PUBLISHED,
     "articles/": "2026-11-16",
     "articles/three-questions-for-anti-bullying-week/": "2026-11-16",
     "free-cards/": "2026-11-16",
@@ -1459,6 +1463,6 @@ if __name__ == "__main__":
                                                build_privacy(), build_terms()] + build_event_sheets()
     build_feed()
     patched = patch_home()
-    write_sitemap(urls)
+    write_sitemap(urls + [BASE + "daily/"])
     print("pages written:", len(urls))
     print("index.html patched" if patched else "index.html already patched")

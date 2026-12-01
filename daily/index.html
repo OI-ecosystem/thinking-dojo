@@ -1,0 +1,928 @@
+<!-- The Thinking Dojo Daily. Place this file at /daily/index.html. Header, footer and shared CSS were copied from the live subpages on 1 December 2026. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Thinking Dojo Daily | The Thinking Dojo</title>
+<meta name="description" content="The Thinking Dojo Daily: one calm challenge a day for parents and children aged 7 to 13. Mostly off the screen. No scores, no ads.">
+<link rel="canonical" href="https://thinkingdojo.co.uk/daily/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Thinking Dojo">
+<meta property="og:title" content="The Thinking Dojo Daily">
+<meta property="og:description" content="The Thinking Dojo Daily: one calm challenge a day for parents and children aged 7 to 13. Mostly off the screen. No scores, no ads.">
+<meta property="og:url" content="https://thinkingdojo.co.uk/daily/">
+<meta property="og:image" content="https://thinkingdojo.co.uk/hero-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,50&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+
+:root{color-scheme:light;--paper:#FBF7EE;--paper-2:#F4EEE1;--card:#FFFFFF;--ink:#1B1D24;--ink-2:#3D3F47;--ink-3:#5E6068;--line:#E4DCCB;--navy:#1F2B40;--navy-hi:#2C3B57;--white-belt:#DCDCDC;--yellow:#EFC84A;--orange:#E07E2A;--green:#5FA348;--blue:#3E76BB;--brown:#7A5230;--black:#252525;--display:"Fraunces",Georgia,"Times New Roman",serif;--body:"Figtree",-apple-system,"Helvetica Neue",Arial,sans-serif;--wrap:1120px;--gutter:clamp(18px,4vw,40px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-variation-settings:"SOFT" 50;font-weight:600;line-height:1.12;letter-spacing:-.015em;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--gutter)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.lede{font-size:20px;color:var(--ink-2);max-width:34em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.strip{display:flex;height:6px}.strip span{flex:1}
+.strip .s1{background:var(--white-belt)}.strip .s2{background:var(--yellow)}.strip .s3{background:var(--orange)}.strip .s4{background:var(--green)}.strip .s5{background:var(--blue)}.strip .s6{background:var(--brown)}.strip .s7{background:var(--black)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-family:var(--body);font-size:16px;font-weight:700;text-decoration:none;letter-spacing:.01em;cursor:pointer;border:2px solid transparent;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:var(--navy-hi)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}.btn-ghost:hover{background:rgba(27,29,36,.06)}
+.btn-light{background:#fff;color:var(--navy)}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(251,247,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.wordmark{font-family:var(--display);font-weight:600;font-size:21px;text-decoration:none;letter-spacing:-.01em}
+.topbar-right{display:flex;align-items:center;gap:22px}
+.toplink{font-size:15px;font-weight:600;color:var(--ink-2);text-decoration:none;padding:10px 0}
+.toplink:hover,.toplink[aria-current="page"]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.topbar .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media (max-width:760px){.toplink{display:none}}
+.subnav{display:none;gap:4px 20px;flex-wrap:wrap;padding:10px 0 12px;border-top:1px solid var(--line)}
+.subnav a{font-size:15px;font-weight:600;color:var(--ink-2);text-decoration:none;padding:8px 0}
+@media (max-width:760px){.subnav{display:flex}}
+.page-head{background:linear-gradient(180deg,#FBEFD6 0%,var(--paper) 100%);padding-block:clamp(36px,6vw,72px) clamp(28px,4vw,48px)}
+.page-head h1{font-size:clamp(36px,5.4vw,62px);margin-top:16px;max-width:17em}
+.page-head .lede{margin-top:20px}
+.crumbs{font-size:14.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumbs a{color:var(--ink-2);font-weight:600;padding:8px 0}
+.meta{margin-top:18px;font-size:14.5px;color:var(--ink-3)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(32px,6vw,80px);align-items:start;padding-block:clamp(28px,4vw,48px) clamp(56px,8vw,96px)}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.prose{max-width:680px}
+.prose>*+*{margin-top:18px}
+.prose h2{font-size:clamp(25px,3vw,32px);margin-top:44px}
+.prose h3{font-size:21px;margin-top:30px}
+.prose p,.prose li{color:var(--ink-2);font-size:18px}
+.prose strong{color:var(--ink)}
+.prose a{color:var(--navy);font-weight:600;text-underline-offset:3px}
+.prose ul,.prose ol{padding-left:22px;margin-bottom:0}
+.prose li+li{margin-top:10px}
+.ask{display:block;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:18px 22px;font-family:var(--display);font-size:23px;line-height:1.3;color:var(--ink)}
+.ask small{display:block;font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.note{font-size:15.5px;color:var(--ink-3)}
+.skill-list{list-style:none;padding:0;display:grid;gap:12px}
+.skill-list li{background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:16px 20px;margin:0}
+.skill-list .nm{font-family:var(--display);font-size:22px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.skill-list .q{font-family:var(--display);font-style:italic;color:var(--ink);font-size:19px;margin-top:6px;display:block}
+.side{position:sticky;top:96px;display:grid;gap:22px}
+@media (max-width:900px){.side{position:static}}
+.tcard{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 12px 28px -12px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.05);display:flex;flex-direction:column}
+.tcard-head{padding:9px 14px;font-size:13px;font-weight:700;letter-spacing:.02em}
+.tcard-q{font-family:var(--display);font-size:23px;line-height:1.25;padding:20px 16px 14px;flex:1;font-weight:500;min-height:120px}
+.tcard-foot{font-size:11.5px;color:var(--ink-3);padding:0 16px 12px}
+.h-white{background:#E8E8E5;color:var(--ink)}.h-yellow{background:var(--yellow);color:var(--ink)}.h-orange{background:var(--orange);color:var(--ink)}.h-green{background:var(--green);color:var(--ink)}.h-blue{background:var(--blue);color:#fff}.h-brown{background:var(--brown);color:#fff}.h-black{background:var(--black);color:#fff}
+.side .tcard{transform:rotate(-2deg);max-width:280px}
+.side-box{background:var(--paper-2);border-radius:14px;padding:20px;display:grid;gap:12px;max-width:280px}
+.side-box h3{font-size:20px}
+.side-box p{font-size:15.5px;color:var(--ink-2)}
+.side-box .btn{min-height:46px;padding:0 18px;font-size:15px}
+.band{background:var(--navy);color:#fff;padding-block:clamp(48px,7vw,80px)}
+.band-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 48px}
+.band h2{font-size:clamp(28px,3.6vw,42px);max-width:16em}
+.band p{color:#D2D5DD;margin-top:12px;max-width:34em}
+.band-actions{display:flex;flex-wrap:wrap;gap:12px}
+.band .btn-ghost{color:#fff;border-color:#fff}
+.more{padding-block:clamp(40px,6vw,72px)}
+.more h2{font-size:clamp(24px,3vw,32px);margin-bottom:20px}
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;padding:22px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.row:hover .row-t{text-decoration:underline;text-underline-offset:5px}
+.row-t{flex:1 1 380px;font-family:var(--display);font-size:clamp(22px,2.6vw,28px);line-height:1.2;display:flex;align-items:baseline;gap:14px}
+.row-t .dot{flex:0 0 10px;position:relative;top:-3px}
+.row-d{flex:1.2 1 340px;color:var(--ink-2);font-size:16.5px}
+.group{padding-block:clamp(28px,4vw,44px)}
+.group h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:8px}
+.group>p{color:var(--ink-2);margin-bottom:22px;max-width:36em}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:17.5px;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--ink-3)}
+.faq details[open] summary::after{content:"\2013"}
+.faq details>div{padding:0 22px 20px;color:var(--ink-2)}
+.faq details>div>*+*{margin-top:12px}
+.faq a{color:var(--navy);font-weight:600}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px;padding-block:8px 8px}
+.deck .tcard:nth-child(odd){transform:rotate(-1.2deg)}
+.deck .tcard:nth-child(even){transform:rotate(1.2deg)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;list-style:none;padding:0;margin:0}
+.steps li{background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:20px 22px}
+.steps b{display:block;font-family:var(--display);font-size:21px;font-weight:600;margin-bottom:6px}
+.steps span{color:var(--ink-2);font-size:16.5px}
+.contact{background:var(--card);border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:clamp(22px,3vw,34px);max-width:820px;display:grid;gap:14px}
+.contact h2{font-size:clamp(26px,3.2vw,36px)}
+.contact p{color:var(--ink-2)}
+.contact .addr{font-family:var(--display);font-size:clamp(22px,2.8vw,30px);color:var(--ink);word-break:break-word}
+.contact a{color:var(--navy);font-weight:600;text-underline-offset:3px}
+.legal{max-width:720px;padding-block:clamp(24px,4vw,40px) clamp(56px,8vw,96px)}
+footer{padding-block:36px 44px;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--ink-3);font-size:14.5px}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-legal{flex-basis:100%;font-size:13.5px}
+.foot-links a{font-weight:600;color:var(--ink-2);padding:8px 0}
+.badge{display:inline-flex;align-items:center;background:#1B2340;color:#fff;font-weight:700;font-size:13px;padding:6px 11px;border-radius:6px;text-decoration:none}
+.badge em{color:#E4B84A;font-style:italic}
+@media print{
+  .topbar,.band,footer,.no-print,.page-head .crumbs{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .page-head{background:none;padding:0 0 12pt}
+  .page-head h1{font-size:22pt}
+  .deck{grid-template-columns:1fr 1fr;gap:14pt}
+  .deck .tcard{transform:none!important;box-shadow:none;border:1.5pt dashed #777;break-inside:avoid}
+  .tcard-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* The Thinking Dojo Daily: page-only styles. Site chrome (header, footer, tokens, buttons, cards) comes from the shared subpage CSS above, copied from thinkingdojo.co.uk/privacy/ on 1 December 2026. */
+:root { --coach-bg: #FEF9EA; }
+main p { margin: 0; }
+svg { max-width: 100%; height: auto; display: block; }
+button { font-family: inherit; }
+button.btn { appearance: none; -webkit-appearance: none; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--navy); color: #fff; padding: 8px 16px; z-index: 40; }
+.skip:focus { left: 12px; top: 12px; }
+
+.hero { background: linear-gradient(180deg, #FBEFD6 0%, var(--paper) 78%); padding-block: clamp(40px, 7vw, 88px) clamp(48px, 7vw, 96px); overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero h1 { font-size: clamp(42px, 6.2vw, 76px); margin-top: 18px; }
+.hero h1 em { font-style: italic; font-weight: 500; }
+.hero .lede { margin-top: 22px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.promise { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 30px; padding: 0; list-style: none; }
+.promise li { font-size: 14.5px; font-weight: 600; color: var(--ink-2); background: rgba(255,255,255,.7); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; }
+.hero-visual { position: relative; justify-self: center; width: min(100%, 420px); }
+.hero-stage { background: #fff; border-radius: 18px; padding: 28px 24px 32px; box-shadow: 0 30px 60px -24px rgba(60,40,10,.45), 0 0 0 1px rgba(0,0,0,.04); transform: rotate(1.2deg); }
+.hero-card { transform: rotate(-5deg); width: min(100%, 260px); margin: 0 auto; }
+@media (max-width: 880px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-visual { width: min(100%, 380px); }
+}
+
+.section { padding-block: clamp(64px, 9vw, 112px); }
+.section-head { display: grid; gap: 16px; max-width: 760px; margin-bottom: clamp(32px, 5vw, 52px); }
+.section-head h2 { font-size: clamp(34px, 4.6vw, 54px); }
+
+.today-card {
+  background: #fff; border-radius: 20px; border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -28px rgba(60,40,10,.4);
+  overflow: hidden;
+}
+.today-card .tcard-head { font-size: 15px; padding: 12px 22px; }
+.today-body { padding: 28px 28px 32px; display: grid; gap: 18px; }
+@media (min-width: 800px) {
+  .today-body { padding: 36px 44px 40px; }
+}
+.today-kicker { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.today-body h3 { font-size: clamp(28px, 4vw, 40px); }
+.today-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.today-card .chip { font-size: 13.5px; font-weight: 600; color: var(--ink-2); background: var(--paper-2); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; }
+.who { font-size: 15px; font-weight: 700; color: var(--ink-3); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
+.child-q { font-family: var(--display); font-size: clamp(22px, 3vw, 28px); font-weight: 500; line-height: 1.3; }
+.parent-p, .further-p { color: var(--ink-2); font-size: 17.5px; }
+.today-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.further { background: var(--coach-bg); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: none; }
+.further.is-open { display: block; }
+.today-note { font-size: 14.5px; color: var(--ink-3); }
+
+.puzzle-grid { display: grid; gap: 28px; }
+@media (min-width: 900px) {
+  .puzzle-grid { grid-template-columns: 1.15fr .85fr; align-items: start; }
+}
+.puzzle-box {
+  background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 12px 28px -20px rgba(0,0,0,.2);
+}
+.puzzle-box header { padding: 12px 20px; }
+.puzzle-box .box-body { padding: 8px 20px 24px; display: grid; gap: 14px; }
+.puzzle-box h3 { font-size: 28px; }
+.scene-wrap { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #E8F0E0; }
+.scene-wrap svg { width: 100%; height: auto; cursor: pointer; }
+#dinosaur .dino-body { transition: filter .3s ease; }
+#dinosaur.is-found .dino-body { filter: drop-shadow(0 0 0 3px #F5D56B) drop-shadow(0 0 8px rgba(239,200,74,.8)); }
+.notice-msg {
+  min-height: 52px; border-radius: 12px; padding: 12px 16px; background: var(--paper-2);
+  border: 1px solid var(--line); color: var(--ink-2); font-weight: 600;
+}
+.notice-msg.found { background: #E4F0DE; border-color: #c5dcb8; color: var(--ink); }
+.notice-msg.looking { background: var(--coach-bg); }
+
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.swatch, .gap {
+  width: 52px; height: 52px; border-radius: 50%; border: 2px solid rgba(0,0,0,.08);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+.gap { border: 2px dashed var(--ink-3); background: #fff; color: var(--ink-3); }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice {
+  width: 64px; height: 64px; border-radius: 50%; border: 3px solid rgba(0,0,0,.1);
+  cursor: pointer; font-family: var(--body); font-size: 0; color: transparent;
+}
+.choice:hover { transform: translateY(-2px); }
+.choice[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink); }
+.c-white { background: #E8E8E5; } .c-yellow { background: var(--yellow); }
+.c-orange { background: var(--orange); } .c-green { background: var(--green); }
+.c-blue { background: var(--blue); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+.how-steps { display: grid; gap: 16px; }
+@media (min-width: 800px) { .how-steps { grid-template-columns: repeat(4, 1fr); } }
+.how-step {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px 24px;
+}
+.how-step-num { font-family: var(--display); font-size: 28px; font-weight: 600; color: var(--navy); }
+.how-step h3 { font-size: 22px; margin: 8px 0 10px; }
+.how-step p { color: var(--ink-2); font-size: 16px; }
+
+.week { display: grid; gap: 12px; }
+@media (min-width: 700px) { .week { grid-template-columns: repeat(7, 1fr); } }
+@media (max-width: 699px) { .week { grid-template-columns: 1fr 1fr; } }
+.day {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px 16px;
+  display: grid; gap: 8px; text-decoration: none; color: inherit; min-height: 100%;
+}
+.day.is-today { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink); }
+.day-name { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.day-title { font-family: var(--display); font-size: 17px; font-weight: 500; line-height: 1.25; }
+.day-screen { font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+.day .tcard-head {
+  text-align: center; line-height: 1.3; min-height: 3em;
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px 8px; font-size: 12px;
+}
+.today-card .tcard-head.h-black,
+.day .tcard-head.h-black { color: #ffffff; background: #252525; }
+.today-card .tcard-head.h-white,
+.day .tcard-head.h-white { color: #1B1D24; background: #E8E8E5; border-bottom: 1px solid #d0d0ce; }
+
+.plans { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 800px) { .plans { grid-template-columns: repeat(4, 1fr); } }
+.plan { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.plan-band { height: 8px; }
+.plan-body { padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.plan-tag { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.plan h3 { font-size: 24px; }
+.plan-price { font-family: var(--display); font-size: 32px; font-weight: 600; }
+.plan-desc { color: var(--ink-2); font-size: 15.5px; flex: 1; }
+.plan.featured { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--green); }
+.plan .btn { width: 100%; }
+.plan-note { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 22px; font-size: 14px; color: var(--ink-3); font-weight: 600; }
+
+.teachers { background: var(--navy); color: #fff; }
+.teachers .eyebrow { color: #D9CBA2; }
+.teachers-grid { display: grid; gap: 32px; }
+@media (min-width: 800px) { .teachers-grid { grid-template-columns: 1.2fr .8fr; align-items: center; } }
+.teachers h2 { font-size: clamp(32px, 4.4vw, 52px); }
+.teachers .lede { color: #D9DEE8; }
+.teachers-aside {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 16px; padding: 24px;
+}
+.teachers-aside h3 { font-size: 24px; margin-bottom: 10px; }
+.teachers-aside p { color: #D9DEE8; }
+.teachers .btn-light:hover { background: #F4EEE1; }
+
+.two-moment { display: none; gap: 14px; }
+.two-moment.is-visible { display: grid; }
+.moment { background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.moment .who { margin-bottom: 6px; }
+.parent-block.is-hidden { display: none; }
+.text-link {
+  appearance: none; border: 0; background: none; padding: 0;
+  font: inherit; font-size: 14.5px; font-weight: 700; color: var(--navy);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.text-link:hover { color: var(--navy-hi); }
+
+@media print {
+  .topbar, .hero, .puzzles, .how, .week-sec, .packs, .teachers, footer, .today-actions, .skip, .card-switch { display: none !important; }
+  body { background: #fff; }
+  .today-sec { padding: 0; }
+  .today-card { box-shadow: none; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#today">Skip to today's challenge</a>
+<header class="topbar">
+  <div class="strip" aria-hidden="true"><span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span><span class="s6"></span><span class="s7"></span></div>
+  <div class="wrap">
+    <div class="topbar-inner">
+      <a class="wordmark" href="../">The Thinking Dojo</a>
+      <nav class="topbar-right" aria-label="Main">
+        <a class="toplink" href="../articles/">Articles</a><a class="toplink" href="../questions/">Questions</a><a class="toplink" href="../teachers/">For teachers</a><a class="toplink" href="../free-cards/">Free cards</a>
+        <a class="btn btn-primary" href="../#plans">Choose a pack</a>
+      </nav>
+    </div>
+    <nav class="subnav" aria-label="Sections"><a href="../articles/">Articles</a><a href="../questions/">Questions</a><a href="../teachers/">For teachers</a><a href="../free-cards/">Free cards</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">The Thinking Dojo Daily</p>
+        <h1>One calm challenge <em>a day.</em></h1>
+        <p class="lede">For you and your child, mostly away from the screen. A little noticing, a little thinking, and nothing to mark.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#today">See today's challenge</a>
+          <a class="btn btn-ghost" href="#puzzles">Try a puzzle together</a>
+        </div>
+        <ul class="promise">
+          <li>No scores</li>
+          <li>No tests</li>
+          <li>No ads</li>
+          <li>No pressure</li>
+          <li>Mostly off the screen</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stage">
+          <article class="tcard hero-card">
+            <div class="tcard-head h-white">White Belt · Notice</div>
+            <p class="tcard-q">What did you notice today?</p>
+            <p class="tcard-foot">The Thinking Dojo Daily</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section today-sec" id="today">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Today</p>
+        <h2>Today's challenge.</h2>
+      </div>
+      <article class="today-card" id="today-card">
+        <div class="tcard-head h-white" id="today-belt">White Belt · Notice</div>
+        <div class="today-body">
+          <p class="today-kicker" id="today-date">Monday 30 November 2026</p>
+          <h3 id="today-title">The toaster has moved</h3>
+          <div class="today-meta" id="today-meta">
+            <span class="chip">Off the screen</span>
+            <span class="chip">At home</span>
+          </div>
+          <div class="parent-block" id="parent-block">
+            <p class="who">For you, the parent</p>
+            <p class="parent-p" id="today-parent">Before your child comes into the kitchen, move the toaster to a different place. You can do the same with the kettle, the fruit bowl or another object they see every day. Do not point it out. Carry on as usual and wait.</p>
+          </div>
+          <div class="two-moment" id="two-moment">
+            <div class="moment">
+              <p class="who">This morning</p>
+              <p class="parent-p" id="moment-morning"></p>
+            </div>
+            <div class="moment">
+              <p class="who">Later today</p>
+              <p class="parent-p" id="moment-later"></p>
+            </div>
+          </div>
+          <div>
+            <p class="who">Ask your child</p>
+            <p class="child-q" id="today-child">What do you notice in the kitchen that is not as it usually is?</p>
+          </div>
+          <div class="today-actions">
+            <button type="button" class="btn btn-primary" id="reveal-btn">Go one step further</button>
+            <button type="button" class="btn btn-ghost" id="print-btn">Print today's card</button>
+          </div>
+          <div class="further" id="further" hidden>
+            <p class="who">Go one step further</p>
+            <p class="further-p" id="today-further">What else in this room might be easy to miss if you were in a rush?</p>
+          </div>
+          <p class="today-note" id="today-age">Works from 7. For older children, move something smaller, such as a mug or a tea towel.</p>
+          <p class="today-note" id="card-switch"><button type="button" class="text-link" id="example-twomoment">See a two-moment card: A small surprise to remember</button></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section puzzles" id="puzzles" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Try together</p>
+        <h2>Two calm puzzles on the screen.</h2>
+        <p class="lede">Sit together. There is nothing to beat and no score to keep. If you would rather stay off the screen, today's card above is enough.</p>
+      </div>
+      <div class="puzzle-grid">
+        <article class="puzzle-box">
+          <header class="tcard-head h-white">White Belt · Notice</header>
+          <div class="box-body">
+            <h3>Find the hidden dinosaur</h3>
+            <p>Look slowly at the garden. A dinosaur is hidden in the picture. Tap or click when you see it.</p>
+            <div class="scene-wrap">
+              <svg id="garden" viewBox="0 0 800 520" role="img" aria-labelledby="garden-title garden-desc">
+                <title id="garden-title">A quiet garden</title>
+                <desc id="garden-desc">A cream cottage, a pond, trees and flowers. A dinosaur is hidden in the tall grass by the pond. Tap the picture to look for it.</desc>
+                <defs>
+                  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#D6E4F4"/>
+                    <stop offset="1" stop-color="#F6EFD9"/>
+                  </linearGradient>
+                  <linearGradient id="pond" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#7BA7D4"/>
+                    <stop offset="1" stop-color="#3E76BB"/>
+                  </linearGradient>
+                </defs>
+                <rect width="800" height="520" fill="url(#sky)"/>
+                <circle cx="700" cy="78" r="40" fill="#F5D56B"/>
+                <circle cx="700" cy="78" r="52" fill="#F5D56B" opacity="0.28"/>
+                <path d="M0 250 C140 210 240 235 360 222 C500 206 620 248 800 200 L800 310 L0 310 Z" fill="#C5D4B0"/>
+                <path d="M0 290 C220 268 420 318 800 278 L800 520 L0 520 Z" fill="#8FBC70"/>
+                <path d="M0 508 C160 470 240 410 300 370 C340 340 350 320 372 300" fill="none" stroke="#EDE3C4" stroke-width="42" stroke-linecap="round"/>
+                <!-- cottage -->
+                <rect x="86" y="214" width="168" height="118" rx="4" fill="#FBF7EE" stroke="#E4DCCB" stroke-width="3"/>
+                <path d="M70 220 L170 148 L270 220 Z" fill="#7A5230"/>
+                <rect x="150" y="268" width="40" height="64" rx="3" fill="#3E76BB"/>
+                <rect x="104" y="236" width="32" height="32" fill="#E1EAF6" stroke="#D9CBA2" stroke-width="2"/>
+                <rect x="204" y="236" width="32" height="32" fill="#E1EAF6" stroke="#D9CBA2" stroke-width="2"/>
+                <rect x="112" y="168" width="18" height="36" fill="#7A5230"/>
+                <!-- far tree -->
+                <rect x="620" y="230" width="18" height="90" fill="#7A5230"/>
+                <ellipse cx="629" cy="210" rx="62" ry="58" fill="#5FA348"/>
+                <ellipse cx="600" cy="230" rx="36" ry="30" fill="#4E8C3C"/>
+                <ellipse cx="660" cy="228" rx="32" ry="28" fill="#6AAE50"/>
+                <!-- mid flowers -->
+                <g fill="#EFC84A">
+                  <circle cx="200" cy="360" r="7"/><circle cx="248" cy="348" r="6"/><circle cx="300" cy="366" r="7"/>
+                </g>
+                <g fill="#E07E2A">
+                  <circle cx="224" cy="372" r="6"/><circle cx="276" cy="354" r="6"/>
+                </g>
+                <g fill="#FBF7EE">
+                  <circle cx="190" cy="348" r="5"/><circle cx="312" cy="350" r="5"/>
+                </g>
+                <g stroke="#5FA348" stroke-width="3" fill="none">
+                  <path d="M200 360 v22"/><path d="M248 348 v24"/><path d="M224 372 v16"/><path d="M300 366 v18"/>
+                </g>
+                <!-- watering can -->
+                <g transform="translate(248 400)" aria-hidden="true">
+                  <rect x="8" y="10" width="28" height="20" rx="5" fill="#3E76BB"/>
+                  <rect x="12" y="6" width="20" height="6" rx="2" fill="#2C3B57"/>
+                  <path d="M36 16 h16 l6 8" fill="none" stroke="#2C3B57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M14 18 C4 14 4 4 16 6" fill="none" stroke="#2C3B57" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+                <!-- pond -->
+                <ellipse cx="430" cy="392" rx="118" ry="44" fill="url(#pond)"/>
+                <ellipse cx="424" cy="386" rx="70" ry="16" fill="#E1EAF6" opacity="0.28"/>
+                <path d="M390 392 q20 8 44 0" fill="none" stroke="#E1EAF6" stroke-width="2" opacity="0.45"/>
+                <!-- birds -->
+                <path d="M430 120 q10 10 20 0" fill="none" stroke="#3D3F47" stroke-width="2" stroke-linecap="round"/>
+                <path d="M470 108 q8 8 16 0" fill="none" stroke="#3D3F47" stroke-width="2" stroke-linecap="round"/>
+                <!-- hidden dinosaur, under some reeds -->
+                <g id="dinosaur" tabindex="0" role="button" aria-label="Look here for the dinosaur">
+                  <ellipse class="hit" cx="548" cy="372" rx="58" ry="40" fill="transparent"/>
+                  <g class="dino-body">
+                    <path d="M516 368
+                      C508 360 500 348 508 338
+                      C514 330 528 332 532 340
+                      C536 330 552 328 560 338
+                      C572 330 592 338 600 352
+                      C608 366 598 380 578 384
+                      C560 388 540 386 528 380
+                      C520 376 518 372 516 368 Z" fill="#5B8A46"/>
+                    <path d="M508 338 C500 328 488 326 480 332 C474 336 476 344 484 346 C494 348 506 344 512 340" fill="#5B8A46"/>
+                    <circle cx="488" cy="336" r="2.2" fill="#1B1D24"/>
+                    <path d="M598 356 C616 350 636 358 646 368 C650 372 646 376 640 374 C624 370 610 370 600 366" fill="#5B8A46"/>
+                    <path d="M536 382 v16 M558 386 v16 M578 384 v14" stroke="#4E7338" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                </g>
+                <!-- reeds in front of the dinosaur -->
+                <g fill="#4E8C3C">
+                  <path d="M500 410 C502 370 494 340 498 312 C506 348 508 372 510 410 Z"/>
+                  <path d="M516 412 C518 368 512 336 520 308 C526 344 528 376 530 412 Z"/>
+                  <path d="M536 414 C536 376 530 346 538 318 C546 350 548 380 550 414 Z"/>
+                  <path d="M564 412 C566 370 560 338 568 314 C576 346 578 376 580 412 Z"/>
+                  <path d="M594 410 C596 372 590 342 598 320 C606 350 608 378 610 410 Z"/>
+                  <path d="M622 408 C624 374 618 346 626 324 C634 352 636 378 638 408 Z"/>
+                </g>
+                <g fill="#6AAE50">
+                  <path d="M508 412 C510 378 506 350 512 328 C518 356 520 382 522 412 Z"/>
+                  <path d="M548 414 C550 380 544 352 552 330 C558 358 560 384 562 414 Z"/>
+                  <path d="M586 412 C588 378 582 350 590 328 C596 356 598 384 600 412 Z"/>
+                </g>
+                <!-- foreground grass tufts -->
+                <g fill="#6FA055">
+                  <path d="M0 460 C80 440 160 470 240 450 C320 430 400 470 480 455 C560 440 640 470 800 445 L800 520 L0 520 Z"/>
+                </g>
+                <g stroke="#4E8C3C" stroke-width="3" fill="none" stroke-linecap="round">
+                  <path d="M120 480 q6 -24 2 -40"/><path d="M132 482 q-4 -20 6 -36"/>
+                  <path d="M700 470 q8 -28 0 -44"/><path d="M716 474 q-6 -22 8 -38"/>
+                </g>
+              </svg>
+            </div>
+            <p class="notice-msg" id="dino-msg" role="status">Look slowly. There is no rush.</p>
+          </div>
+        </article>
+
+        <article class="puzzle-box">
+          <header class="tcard-head h-yellow">Yellow Belt · Pattern</header>
+          <div class="box-body">
+            <h3>The colour that comes next</h3>
+            <p>Look at the line of colours. One space is waiting. Choose the colour that fits the pattern.</p>
+            <div class="swatches" aria-label="Colour pattern with a missing space">
+              <span class="swatch c-yellow" title="Yellow"><span class="visually-hidden">Yellow</span></span>
+              <span class="swatch c-orange" title="Orange"><span class="visually-hidden">Orange</span></span>
+              <span class="swatch c-yellow" title="Yellow"><span class="visually-hidden">Yellow</span></span>
+              <span class="swatch c-orange" title="Orange"><span class="visually-hidden">Orange</span></span>
+              <span class="swatch c-yellow" title="Yellow"><span class="visually-hidden">Yellow</span></span>
+              <span class="gap" id="pattern-gap">?</span>
+            </div>
+            <p class="who">Choose a colour</p>
+            <div class="choices" id="colour-choices">
+              <button type="button" class="choice c-white" data-colour="white" aria-label="White"></button>
+              <button type="button" class="choice c-yellow" data-colour="yellow" aria-label="Yellow"></button>
+              <button type="button" class="choice c-orange" data-colour="orange" aria-label="Orange"></button>
+              <button type="button" class="choice c-green" data-colour="green" aria-label="Green"></button>
+              <button type="button" class="choice c-blue" data-colour="blue" aria-label="Blue"></button>
+            </div>
+            <p class="notice-msg" id="pattern-msg" role="status">There is no mark. Just see if it fits.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="how" style="background: var(--paper-2)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">For parents</p>
+        <h2>How it works.</h2>
+        <p class="lede">The Thinking Dojo Daily is a short practice, not a lesson to get through. Most days need no screen at all.</p>
+      </div>
+      <div class="how-steps">
+        <article class="how-step">
+          <div class="how-step-num">1</div>
+          <h3>Find today's challenge</h3>
+          <p>Open today's Daily, or print the card. Each day has one belt and one thing to try.</p>
+        </article>
+        <article class="how-step">
+          <div class="how-step-num">2</div>
+          <h3>Do it together</h3>
+          <p>Move an object, walk, talk, or look at a picture. You do it with them. There is no account for your child.</p>
+        </article>
+        <article class="how-step">
+          <div class="how-step-num">3</div>
+          <h3>Ask, then wait</h3>
+          <p>Use the child question. Give them time. If they want to go further, use the next question.</p>
+        </article>
+        <article class="how-step">
+          <div class="how-step-num">4</div>
+          <h3>Leave it unmarked</h3>
+          <p>No scores, no streaks and no pass mark. Notice how they think, then stop.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section week-sec" id="week">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">This week</p>
+        <h2>A week of The Thinking Dojo Daily.</h2>
+        <p class="lede">Each day takes the next belt colour, so the week shows the full rainbow. Today's challenge is marked.</p>
+      </div>
+      <div class="week" id="week-strip"></div>
+    </div>
+  </section>
+
+  <section class="section packs" id="packs">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The method, the Coach, and today</p>
+        <h2>When you want the packs and the Coach.</h2>
+        <p class="lede">The Thinking Dojo Daily is a way in. The packs and the Coach Engine are on the main Thinking Dojo site. Prices below were checked on thinkingdojo.co.uk on 30 November 2026.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-band" style="background:var(--yellow)"></div>
+          <div class="plan-body">
+            <span class="plan-tag">Start here</span>
+            <h3>Workbook</h3>
+            <div class="plan-price">£9.99</div>
+            <p class="plan-desc">The core workbook that introduces all seven belts, step by step.</p>
+            <a class="btn btn-ghost" href="../#plans">See the Workbook</a>
+          </div>
+        </article>
+        <article class="plan">
+          <div class="plan-band" style="background:var(--orange)"></div>
+          <div class="plan-body">
+            <span class="plan-tag">Screen-free</span>
+            <h3>Starter System</h3>
+            <div class="plan-price">£24.99</div>
+            <p class="plan-desc">Workbook, story series, printable cards and the Thinking Progress Chart.</p>
+            <a class="btn btn-ghost" href="../#plans">See the Starter</a>
+          </div>
+        </article>
+        <article class="plan featured">
+          <div class="plan-band" style="background:var(--green)"></div>
+          <div class="plan-body">
+            <span class="plan-tag">Most complete</span>
+            <h3>Complete System</h3>
+            <div class="plan-price">£44.99</div>
+            <p class="plan-desc">Everything in the Starter, plus a Parent Guide and premium cards.</p>
+            <a class="btn btn-primary" href="../#plans">See the Complete</a>
+          </div>
+        </article>
+        <article class="plan">
+          <div class="plan-band" style="background:var(--blue)"></div>
+          <div class="plan-body">
+            <span class="plan-tag">Digital coach</span>
+            <h3>Coach Engine</h3>
+            <div class="plan-price">£64.99</div>
+            <p class="plan-desc">Guided sessions of about 10 to 15 minutes at your child's belt level. Answers stay on your device.</p>
+            <a class="btn btn-ghost" href="../#plans">See the Coach</a>
+          </div>
+        </article>
+      </div>
+      <div class="plan-note">
+        <span>Prices as shown on thinkingdojo.co.uk, 30 November 2026</span>
+        <span>Checkout is on the main site</span>
+        <span>The Thinking Dojo Daily itself stays free to try</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section teachers" id="teachers">
+    <div class="wrap teachers-grid">
+      <div>
+        <p class="eyebrow">For teachers and schools</p>
+        <h2>A five minute starter, with nothing to mark.</h2>
+        <p class="lede">Use today's question on the board, or print the card. Pupils can answer out loud. You can already use a pack with your own class. A school licence is being designed so a whole school can use The Thinking Dojo Daily together.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="../teachers/">For teachers, on the main site</a>
+        </div>
+      </div>
+      <aside class="teachers-aside">
+        <h3>What a school licence could include</h3>
+        <p>Classroom use of the daily challenge, photocopy rights for one school, a week of starters, and later a licence for a group of schools. No pupil logins, and no ads.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>The Thinking Dojo · For children aged 7–13</span>
+    <span class="foot-links"><a href="../">Home</a><a href="../articles/">Articles</a><a href="../questions/">Questions</a><a href="../teachers/">For teachers</a><a href="../free-cards/">Free cards</a><a href="../questions/#ask">Contact</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></span>
+    <span class="badge">B-<em>Useful</em></span>
+    <span class="foot-legal">The Thinking Dojo is a trading name of Psinamic Ltd. Registered in England and Wales, company number 10461403. Registered office: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var BANK = [{"id":"DD-001","belt":"White / Notice","format":"Off-screen home challenge","title":"The toaster has moved","parent":"Before your child comes into the kitchen, move the toaster to a different place. You can do the same with the kettle, the fruit bowl or another object they see every day. Do not point it out. Carry on as usual and wait.","morning":"","later":"","twoMoment":false,"child":"What do you notice in the kitchen that is not as it usually is?","further":"What else in this room might be easy to miss if you were in a rush?","screen":false,"age":"Works from 7. For older children, move something smaller, such as a mug or a tea towel."},{"id":"DD-002","belt":"White / Notice","format":"Off-screen home challenge","title":"Something in the wrong place","parent":"Put one kitchen item where it does not belong. A spoon in the fruit bowl, a cup on the windowsill, or a tea towel on a chair. Leave it and see if they notice without being asked.","morning":"","later":"","twoMoment":false,"child":"Is there anything here that does not belong?","further":"If you wanted someone to notice a change, where would you put it? If you wanted it missed, where would you put it?","screen":false,"age":"All ages. Make the change smaller as they get quicker at spotting it."},{"id":"DD-003","belt":"White / Notice","format":"Two-moment memory challenge","title":"A small surprise to remember","parent":"This is a two-moment card. Plant a small, kind surprise in the morning, then ask about it later in the day. It should be a pleasant surprise, never a burden.","morning":"This morning, tell your child a small, kind surprise. It could be what is for pudding, a place you will walk later, or a drawing you plan to make. It should be a pleasant surprise, never a burden. Do not ask them to repeat it yet.","later":"Later in the day, ask them about it naturally. Do not turn it into a test, and do not keep score.","twoMoment":true,"child":"Do you remember the little surprise from earlier? What was it?","further":"What helped you keep it in mind? What might make a surprise harder to remember?","screen":false,"age":"Keep it short for 7 to 9. For 10 to 13, leave a longer gap, such as morning to late afternoon."},{"id":"DD-004","belt":"White / Notice","format":"Off-screen home challenge","title":"The walk today","parent":"On a familiar walk, such as the way to school or to the shop, do not quiz them as you go. At the door, or when you get back, ask what was different today. You may change one small thing yourself, such as a different badge on your bag, or simply use the day as it is.","morning":"","later":"","twoMoment":false,"child":"What was different on the walk today?","further":"What is almost always the same on that walk? What would you look for tomorrow?","screen":false,"age":"All ages. Younger children may notice weather and vehicles. Older children can notice people, signs and small details."},{"id":"DD-005","belt":"White / Notice","format":"On-screen visual puzzle","title":"Find the hidden dinosaur","parent":"Sit together and look slowly at the garden picture. There is a dinosaur hidden in the scene. Give them time. Do not race and do not keep score.","morning":"","later":"","twoMoment":false,"child":"Can you find the dinosaur in the garden?","further":"What made it hard to see at first? What did you notice just before you found it?","screen":true,"age":"All ages. If they want a harder look, ask them to find two birds and the watering can as well, still with no score."},{"id":"DD-006","belt":"White / Notice","format":"Off-screen home challenge","title":"Sounds in the room","parent":"Sit together somewhere ordinary, with no music on. Ask them to close their eyes, or simply to be still, and listen while you fill the kettle or wait a little. Then talk.","morning":"","later":"","twoMoment":false,"child":"What sounds did you notice?","further":"Which sound was furthest away? Which one would you have missed if you were talking?","screen":false,"age":"All ages. Keep it brief for younger children. Do not turn it into a timed drill."},{"id":"DD-007","belt":"White / Notice","format":"Memory challenge","title":"The tray that changed","parent":"Put four or five ordinary objects on a tray or a table. Let your child look, then cover the tray and take one object away, or swap one for something else. Uncover it.","morning":"","later":"","twoMoment":false,"child":"What has changed?","further":"How did you remember what was there before?","screen":false,"age":"Use fewer objects for 7 to 8. Add more, or a smaller change, for 10 to 13."},{"id":"DD-008","belt":"White / Notice","format":"Off-screen home challenge","title":"The view from the window","parent":"Stand together at the same window you use often. Ask them to look carefully before anyone names anything.","morning":"","later":"","twoMoment":false,"child":"What do you notice out of the window that you did not notice yesterday?","further":"What is always there? What is only there today?","screen":false,"age":"All ages. Help younger children by looking at one area of the view at a time."},{"id":"DD-009","belt":"White / Notice","format":"Off-screen home challenge","title":"Who is wearing what","parent":"After you have been out, or after someone in the family has gone to another room, ask from memory. This is not a trick and not a test.","morning":"","later":"","twoMoment":false,"child":"What can you remember about what I was wearing today?","further":"Which part was easiest to remember? What did you not notice at all?","screen":false,"age":"Keep it kind. Never use this to catch someone out or to comment on bodies."},{"id":"DD-010","belt":"White / Notice","format":"Off-screen home challenge","title":"The new thing in the house","parent":"Place one new or rarely seen object in a shared room. A postcard, a fir cone, a book from another shelf. Leave it in view.","morning":"","later":"","twoMoment":false,"child":"Has anything new appeared in this room?","further":"When did you first notice it? What were you doing at the time?","screen":false,"age":"All ages. A very quiet placement is better for older children."},{"id":"DD-011","belt":"White / Notice","format":"Off-screen home challenge","title":"The smell of the kitchen","parent":"Cook, peel an orange, make toast, or open a spice jar. Ask before you explain what it is.","morning":"","later":"","twoMoment":false,"child":"What do you notice with your nose? What do you think it is?","further":"What else in the house has a smell you usually ignore?","screen":false,"age":"All ages. Avoid anything sharp or unpleasant. Check for allergies first."},{"id":"DD-012","belt":"White / Notice","format":"On-screen visual puzzle","title":"Spot the change in the garden","parent":"Look at the first garden picture together. Then look at the second. One thing has changed. Sit with it. There is no rush.","morning":"","later":"","twoMoment":false,"child":"What is different in the second picture?","further":"Was the change in the middle, or at the edge, where we often look less?","screen":true,"age":"All ages. If it is found quickly, ask what they checked first."},{"id":"DD-013","belt":"White / Notice","format":"Off-screen home challenge","title":"Pockets and bags","parent":"Before anyone empties a coat pocket or a bag after a day out, pause.","morning":"","later":"","twoMoment":false,"child":"Without looking, what do you think is in your pocket or bag right now?","further":"What did you forget was in there? How did it get there?","screen":false,"age":"Best from 8. Help younger children by starting with your own pocket first, as a model."},{"id":"DD-014","belt":"White / Notice","format":"Off-screen home challenge","title":"The table before dinner","parent":"Let them look at the set table, then ask them to turn around or leave the room for a moment while you change one thing: a missing fork, a cup moved, an extra spoon.","morning":"","later":"","twoMoment":false,"child":"What is different on the table?","further":"What would you change if you wanted it to be noticed at once?","screen":false,"age":"All ages. Use a bigger change for 7, a smaller one for 11 to 13."},{"id":"DD-015","belt":"White / Notice","format":"Off-screen home challenge","title":"Faces of the day","parent":"This is about how people seemed, not about judging them. Talk after school or after a family moment. Do not press if they do not want to talk about a person.","morning":"","later":"","twoMoment":false,"child":"Who did you notice today, and what did you notice about how they seemed?","further":"What did you actually see or hear, before you decided what it meant?","screen":false,"age":"Better from 8 or 9. Stay with what was seen, not with gossip. No photographs of real children."},{"id":"DD-016","belt":"White / Notice","format":"Off-screen home challenge","title":"Clouds and sky","parent":"Step outside, or stand at the door, and look up together for a short while.","morning":"","later":"","twoMoment":false,"child":"What do you notice in the sky right now?","further":"If you looked again in an hour, what might have changed?","screen":false,"age":"All ages. Fine in any weather. Keep children warm and safe."},{"id":"DD-017","belt":"White / Notice","format":"Off-screen home challenge","title":"A picture made of pieces","parent":"Draw a simple dinosaur, or any clear shape, on paper. Cut it into four or five large pieces. Mix them, then ask your child to put the picture back. Later, hide one piece and show the rest.","morning":"","later":"","twoMoment":false,"child":"Can you make the picture again? If a piece is missing, what do you notice is gone?","further":"How did you decide which piece went where?","screen":false,"age":"Four pieces for 7 to 8. More pieces, or a quieter missing detail, for older children. Do not turn it into a speed game."},{"id":"DD-018","belt":"White / Notice","format":"Off-screen home challenge","title":"The bookshelf shift","parent":"Move one book so it sticks out, is upside down, or has gone to a different shelf. Leave it.","morning":"","later":"","twoMoment":false,"child":"What do you notice on the shelf that is not as it was?","further":"How many things on that shelf have you never really looked at?","screen":false,"age":"All ages. A brightly coloured book is easier. A similar spine is harder."},{"id":"DD-019","belt":"White / Notice","format":"Off-screen home challenge","title":"Shoes by the door","parent":"At the end of the day, look at the shoes by the door together, or talk before anyone looks.","morning":"","later":"","twoMoment":false,"child":"Whose shoes are by the door, and what does that tell you about who is home?","further":"What else by the door helps you notice who has come and gone?","screen":false,"age":"All ages. Keep it practical, not nosy about other people's lives."},{"id":"DD-020","belt":"White / Notice","format":"On-screen visual puzzle","title":"Odd one out in the row","parent":"Look at the row of simple shapes together. One does not belong with the others. There may be more than one fair reason. Listen to theirs before you give yours.","morning":"","later":"","twoMoment":false,"child":"Which one is the odd one out, and why?","further":"Is there a different reason that would make another one the odd one out?","screen":true,"age":"All ages. Praise a clear reason, not a \"correct\" pick. Some rows have two fair answers."},{"id":"DD-021","belt":"Yellow / Pattern","format":"On-screen visual puzzle","title":"The colour that comes next","parent":"Look at the line of colours together. One space is waiting. Ask what would fit the pattern, then try it. If a different colour is chosen, look again together. There is no mark.","morning":"","later":"","twoMoment":false,"child":"Which colour comes next, and what is the pattern?","further":"Can you make a new colour pattern of your own, and leave a gap for someone else to fill?","screen":true,"age":"Simple repeating patterns for 7 to 9. Longer or two-step patterns for 10 to 13."},{"id":"DD-022","belt":"Yellow / Pattern","format":"Pattern making","title":"A pattern made of colours","parent":"Use crayons, socks, buttons, beads or scraps of paper. Make a short colour pattern, then leave a gap. Swap, and let your child start one for you.","morning":"","later":"","twoMoment":false,"child":"Can you make a pattern with colours, and can I work out what comes next?","further":"How could you make the same idea with sounds, or with claps and taps, instead of colours?","screen":false,"age":"All ages. Two-colour repeats first. Then three colours, or a pattern that grows."},{"id":"DD-023","belt":"Yellow / Pattern","format":"Off-screen home challenge","title":"When we are in a rush","parent":"Use a real moment, after a rushed morning or before one. Stay kind. This is not a telling off.","morning":"","later":"","twoMoment":false,"child":"What usually happens when we are in a rush?","further":"Which part of that pattern could we change tomorrow?","screen":false,"age":"All ages. Help younger children with one example. Older children can name a pattern over several days."},{"id":"DD-024","belt":"Yellow / Pattern","format":"Off-screen home challenge","title":"The week has a shape","parent":"On a quiet evening, talk through an ordinary week without looking at a calendar first.","morning":"","later":"","twoMoment":false,"child":"What usually happens on this day of the week? How do you know?","further":"Which day in our week feels most different, and why?","screen":false,"age":"Better from 8, when days of the week are secure. Use school days and home days as anchors."},{"id":"DD-025","belt":"Yellow / Pattern","format":"On-screen visual puzzle","title":"Colour odd one out","parent":"Look at the group of colours. Most of them share a pattern. One does not. Ask why, and accept a fair reason even if it is not the one you first saw.","morning":"","later":"","twoMoment":false,"child":"Which colour does not fit the others, and what is the pattern?","further":"If we took that one away, what pattern would be left?","screen":true,"age":"All ages. For older children, mix hue, light and dark, or warm and cool."},{"id":"DD-026","belt":"Yellow / Pattern","format":"Off-screen home challenge","title":"Meals have a pattern too","parent":"Talk at the table, or while cooking, about what usually comes first, next and last in a meal in your home.","morning":"","later":"","twoMoment":false,"child":"What usually happens at mealtime, in order?","further":"If one part of the pattern changed, what else would change?","screen":false,"age":"All ages. There is no right household pattern. Notice yours as it is."},{"id":"DD-027","belt":"Yellow / Pattern","format":"Pattern making","title":"Blocks or spoons in a line","parent":"Use building blocks, spoons, lids or leaves. Start a repeating line (big, small, big, small, or red, red, blue). Leave a space.","morning":"","later":"","twoMoment":false,"child":"What comes next in this line? How do you know?","further":"Can you invent a pattern that is harder for me to work out?","screen":false,"age":"Start very simple at 7. Invite 10 to 13 to hide the rule a little."},{"id":"DD-028","belt":"Yellow / Pattern","format":"Off-screen home challenge","title":"Weather from one day to the next","parent":"After looking at the sky, or after a change in the weather, talk about what has been happening this week.","morning":"","later":"","twoMoment":false,"child":"What pattern have you noticed in the weather lately?","further":"If that pattern continued, what would you expect tomorrow?","screen":false,"age":"All ages. This is noticing, not a forecast test."},{"id":"DD-029","belt":"Yellow / Pattern","format":"Off-screen home challenge","title":"Claps and taps","parent":"Clap and tap a short pattern, such as clap, clap, tap, and then stop. Let them copy it, then invent the next one. No counting each other down.","morning":"","later":"","twoMoment":false,"child":"What is the pattern in the sounds, and can you make one for me?","further":"Could you write the pattern down with colours or shapes instead of sounds?","screen":false,"age":"All ages. Keep patterns short. This is not a memory contest."},{"id":"DD-030","belt":"Yellow / Pattern","format":"Off-screen home challenge","title":"Leaves and petals","parent":"On a walk or in the garden, pick up a few fallen leaves or look at a flower (do not pick if it should be left). Look closely.","morning":"","later":"","twoMoment":false,"child":"What pattern do you notice in this leaf or flower?","further":"Find one that breaks the pattern, or only seems to.","screen":false,"age":"All ages. Wash hands after outdoor finds."},{"id":"DD-031","belt":"Yellow / Pattern","format":"Off-screen home challenge","title":"The story that repeats","parent":"After a familiar story, or a chapter you have read before, talk about the shape, not the quiz facts.","morning":"","later":"","twoMoment":false,"child":"What usually happens in stories like this? What comes first, and what comes near the end?","further":"If the story broke its usual pattern, what would surprise you?","screen":false,"age":"All ages. Use a story you already share."},{"id":"DD-032","belt":"Yellow / Pattern","format":"Off-screen home challenge","title":"Lights and signs","parent":"On a safe pavement, notice crossing lights, door numbers, or shop signs. Stay off the road. You are looking for patterns, not rushing to name every fact.","morning":"","later":"","twoMoment":false,"child":"What pattern do you notice in the lights or the numbers?","further":"What would you expect to see next, and how could you check?","screen":false,"age":"Best from 8, with an adult. Keep it as noticing, not as a road safety exam, though you can talk about safety if it comes up."},{"id":"DD-033","belt":"Yellow / Pattern","format":"Off-screen home challenge","title":"How arguments often start","parent":"Only use this after things are calm, never in the middle of a row. Keep voices kind. You are looking at a pattern so it can be changed, not so someone can be blamed.","morning":"","later":"","twoMoment":false,"child":"When two people at home start to disagree, what often happens first?","further":"Where in that pattern could someone make a different choice?","screen":false,"age":"Better from 9 to 13. Skip this day if the house is already tense."},{"id":"DD-034","belt":"Yellow / Pattern","format":"On-screen visual puzzle","title":"Growing colour steps","parent":"Look at a line that grows (one mark, then two, then three, in changing colours). Ask what the next step might be.","morning":"","later":"","twoMoment":false,"child":"What would the next step look like, and why?","further":"Could the pattern be about number, or about colour, or both?","screen":true,"age":"Growing patterns suit 8 to 13. For 7, use a very clear increase."},{"id":"DD-035","belt":"Orange / Choice","format":"Choice dilemma","title":"The last biscuit","parent":"Use a real last biscuit, or talk about the idea if you would rather not involve food. There is no trick and no official right answer.","morning":"","later":"","twoMoment":false,"child":"If there is one biscuit left and two of you want it, what could you do?","further":"What could go wrong with each choice? Which one would you actually pick, and why?","screen":false,"age":"All ages. Keep it light. Do not use it to force sharing."},{"id":"DD-036","belt":"Orange / Choice","format":"Choice dilemma","title":"The spill","parent":"Talk about a small imagined spill, or a real one after it has been cleared up. Stay on their side.","morning":"","later":"","twoMoment":false,"child":"If you spilled something and no one saw, what could you do, and what might happen next?","further":"Which choice would you be glad of later?","screen":false,"age":"All ages. Avoid shame. Notice honesty as a choice, not as a test of character."},{"id":"DD-037","belt":"Orange / Choice","format":"Choice dilemma","title":"Two games, one afternoon","parent":"When two plans compete (the park or a friend, a book or a film, time with you or time alone), pause before choosing for them.","morning":"","later":"","twoMoment":false,"child":"You can do one of these this afternoon. How will you choose?","further":"What would you be saying no to, and are you all right with that?","screen":false,"age":"All ages. Offer two real, acceptable options. Do not offer something you must later refuse."},{"id":"DD-038","belt":"Orange / Choice","format":"Choice dilemma","title":"Pocket money now or later","parent":"If they have a little money, or a token, talk before anyone buys. If money is tight, use a story about a child who has two pounds.","morning":"","later":"","twoMoment":false,"child":"Would you spend it today, or keep it for something later? Why?","further":"What might you feel tomorrow in each case?","screen":false,"age":"Better from 8. Keep sums small and real to your family. This is not financial advice."},{"id":"DD-039","belt":"Orange / Choice","format":"Choice dilemma","title":"One seat left","parent":"Use a bus, a sofa, or a game with one space left as the setting. A story is fine if it has not just happened.","morning":"","later":"","twoMoment":false,"child":"If there is one seat left and someone else wants it too, what could you do?","further":"What would be kind, and what would be fair, and are those the same here?","screen":false,"age":"All ages. Let them sit with the difference between kind and fair."},{"id":"DD-040","belt":"Orange / Choice","format":"Choice dilemma","title":"The wet grass or the long path","parent":"On a walk, when a short muddy way and a longer dry way both exist, stop and ask. Then let them live with the choice if it is safe.","morning":"","later":"","twoMoment":false,"child":"Which way shall we go, and what might happen if we choose this one?","further":"What would make you change your mind half way?","screen":false,"age":"All ages. The adult still keeps them safe. A real choice is better than a made-up one."},{"id":"DD-041","belt":"Orange / Choice","format":"Choice dilemma","title":"A friend wants the answers","parent":"Talk in private, not about a named child. Use \"a friend\" or \"someone in a class\". Stay calm. You are exploring a choice, not catching them out.","morning":"","later":"","twoMoment":false,"child":"If a friend wanted to copy your work, what could you do?","further":"What could go wrong? What could you say that is still kind?","screen":false,"age":"Better from 8 or 9. Skip it if this is a raw issue at school today."},{"id":"DD-042","belt":"Orange / Choice","format":"Choice dilemma","title":"Two friends, one invitation","parent":"Talk about a birthday, a park trip, or a game that only has space for one extra person. Do not use it to settle a real friendship row in the moment.","morning":"","later":"","twoMoment":false,"child":"If you can invite only one person, and two friends would like to come, what could you do?","further":"How would you explain your choice to the person who is not invited?","screen":false,"age":"Better from 9 to 13. For 7, keep it to a simpler sharing choice."},{"id":"DD-043","belt":"Orange / Choice","format":"Choice dilemma","title":"A coin on the ground","parent":"Tell a short story: a child finds a coin on the pavement, or a small item left on a shop counter. Ask before you give your view.","morning":"","later":"","twoMoment":false,"child":"What could they do, and what might happen next?","further":"Which choice would you make, and why?","screen":false,"age":"All ages. There can be more than one decent choice."},{"id":"DD-044","belt":"Orange / Choice","format":"Choice dilemma","title":"The plan has changed","parent":"When a plan really changes (rain, a cancelled visit, a late bus), use the moment. If today is smooth, invent a small change and talk it through.","morning":"","later":"","twoMoment":false,"child":"The plan has changed. What could you do now?","further":"Which choice helps the most people in this situation, including you?","screen":false,"age":"All ages. Stay with the feelings, but still ask for a choice."},{"id":"DD-045","belt":"Orange / Choice","format":"Choice dilemma","title":"Kind or easy","parent":"Offer a small, real fork in the road, such as helping to put things away or going straight to a game. Keep it modest.","morning":"","later":"","twoMoment":false,"child":"Which choice is easier, and which one is kinder? What will you do?","further":"Can a choice be both kind and easy? When can it not?","screen":false,"age":"All ages. Do not use this to pile on chores."},{"id":"DD-046","belt":"Orange / Choice","format":"On-screen visual puzzle","title":"Which path in the garden","parent":"Look at the simple garden map together. One path is short and muddy. One is longer and dry. One goes past a pond. Talk, then let them pick. There is no winning path.","morning":"","later":"","twoMoment":false,"child":"Which path would you take, and what might happen if you choose it?","further":"What would you want to know before you decided?","screen":true,"age":"All ages. The point is the reason, not the path."},{"id":"DD-047","belt":"Green / Plan","format":"Plan mini-mission","title":"Pack for a short walk","parent":"Before you go out, put the bag on the table and think together. Then they can help pack. Keep it to a short outing.","morning":"","later":"","twoMoment":false,"child":"What do we need for this walk, and what should we put in the bag first?","further":"What could we leave out? What would go wrong if we forgot the most important thing?","screen":false,"age":"All ages. Younger children can name two or three items. Older children can put them in order."},{"id":"DD-048","belt":"Green / Plan","format":"Plan mini-mission","title":"A sandwich in order","parent":"Make a simple sandwich or snack together. Ask for the order before anyone starts. Then follow their plan, and adjust only if something is unsafe.","morning":"","later":"","twoMoment":false,"child":"What do we do first, and what comes after that?","further":"If we had to do this in a hurry, which step must still stay in place?","screen":false,"age":"All ages. Watch knives and allergies. Let them lead the order."},{"id":"DD-049","belt":"Green / Plan","format":"Plan mini-mission","title":"A card for someone","parent":"You are going to make a card, a note, or a small drawing for someone. Plan it before the pens come out.","morning":"","later":"","twoMoment":false,"child":"Who is it for, what do you want it to say, and what will you do first?","further":"How will you know it is finished?","screen":false,"age":"All ages. Keep the plan short so they can actually make the card today."},{"id":"DD-050","belt":"Green / Plan","format":"Plan mini-mission","title":"Getting ready","parent":"Use the evening before school, or the start of a morning, while things are still calm.","morning":"","later":"","twoMoment":false,"child":"What do you need to get ready, and what is the first step?","further":"Which step, if missed, would cause the most trouble tomorrow?","screen":false,"age":"All ages. Write or draw the steps if that helps. This is not a lecture about being late."},{"id":"DD-051","belt":"Green / Plan","format":"Plan mini-mission","title":"A den, a model, a tidy corner","parent":"Choose one small build: a blanket den, a block model, or a tidy corner of a room. Plan first, then do a little of it.","morning":"","later":"","twoMoment":false,"child":"What is your goal, and what do you do first?","further":"What will you do if you get stuck?","screen":false,"age":"All ages. Keep the goal small enough to start the same day."},{"id":"DD-052","belt":"Green / Plan","format":"Plan mini-mission","title":"Breakfast, step by step","parent":"Plan a simple breakfast they can help to make (cereal, toast, fruit). You stay in charge of anything hot.","morning":"","later":"","twoMoment":false,"child":"What will we eat, and in what order shall we get it ready?","further":"If one thing was missing, how would you change the plan?","screen":false,"age":"All ages. Safety first around heat and sharp tools."},{"id":"DD-053","belt":"Blue / Act","format":"Act mini-mission","title":"The first small step","parent":"Use a plan you already made, or a job that has been waiting (a model, a drawer, a thank you). Ask for one small step, then let them do only that, now.","morning":"","later":"","twoMoment":false,"child":"What is one small step you can take now?","further":"How did it feel to start, compared with thinking about the whole job?","screen":false,"age":"All ages. The win is starting, not finishing everything."},{"id":"DD-054","belt":"Blue / Act","format":"Act mini-mission","title":"Put it back","parent":"After a noticing or planning challenge, or after play, choose one object that should go home to its place.","morning":"","later":"","twoMoment":false,"child":"What will you do now, with that one thing?","further":"What else might be easier because you did that?","screen":false,"age":"All ages. One object is enough."},{"id":"DD-055","belt":"Blue / Act","format":"Act mini-mission","title":"A thank you, sent","parent":"Help them send or hand over a real thank you: a message you type for them, a card, or a sentence said at the door. The act is the sending, not the perfect wording.","morning":"","later":"","twoMoment":false,"child":"Who will you thank, and how will you do it today?","further":"What might they notice when they receive it?","screen":false,"age":"All ages. You may write as they speak. Do not force thanks they do not mean."},{"id":"DD-056","belt":"Blue / Act","format":"Act mini-mission","title":"Set the table, start the job","parent":"Ask them to set one part of the table, or to start another real, useful job, after a short plan.","morning":"","later":"","twoMoment":false,"child":"What will you do now, and what do you need before you begin?","further":"When you were mid way, did you need to change anything?","screen":false,"age":"All ages. Keep the job short and finishable."},{"id":"DD-057","belt":"Blue / Act","format":"Act mini-mission","title":"Start the thing you put off","parent":"Pick a small thing they have been putting off: a drawing, a bag for tomorrow, a page of a book, a model piece. Sit nearby. No nagging speech.","morning":"","later":"","twoMoment":false,"child":"What will you do now, just for a little while?","further":"What made it possible to start today?","screen":false,"age":"Better from 8. Keep the start tiny. Do not tie this to school punishments."},{"id":"DD-058","belt":"Brown / Review","format":"Review prompt","title":"What would you do differently","parent":"Use the end of a day, or the end of a plan you tried. Stay gentle. This is not a report on their behaviour.","morning":"","later":"","twoMoment":false,"child":"What would you do differently next time?","further":"What would you do the same way again?","screen":false,"age":"All ages. One specific moment is better than a whole week of review."},{"id":"DD-059","belt":"Brown / Review","format":"Review prompt","title":"The week you just had","parent":"On a Sunday, or at the end of a school week, look back at a few of today's Daily moments. No marks, no chart to fill unless they want to.","morning":"","later":"","twoMoment":false,"child":"What did you notice this week that you might have missed before?","further":"Which challenge was hardest, and what did it show you?","screen":false,"age":"All ages. Let them pick the moment. You can offer one if they go blank."},{"id":"DD-060","belt":"Brown / Review","format":"Review prompt","title":"After the plan","parent":"After a packing, cooking or making plan, sit for a minute when it is done, even if it was messy.","morning":"","later":"","twoMoment":false,"child":"What worked in the plan, and what did not?","further":"What would you change in the first step next time?","screen":false,"age":"All ages. Review the plan, not the child's worth."},{"id":"DD-061","belt":"Brown / Review","format":"Review prompt","title":"A moment you changed your mind","parent":"Think of a moment today or this week when someone changed their mind, even about something small.","morning":"","later":"","twoMoment":false,"child":"When did you change your mind today, and what made you change it?","further":"Was that a good change, and how do you know?","screen":false,"age":"Better from 8. Changing your mind is allowed. Say that out loud."},{"id":"DD-062","belt":"Black / Independent Thinker","format":"Independent thinking prompt","title":"What do you think, and why","parent":"Offer a small, real question in your home (a meal, a outing, a rule that can be discussed). Then be quiet for longer than feels natural.","morning":"","later":"","twoMoment":false,"child":"What do you think, and why?","further":"What might someone who disagrees say, and what would you say back?","screen":false,"age":"Better from 9 to 13. Younger children can still try, with a very concrete question."},{"id":"DD-063","belt":"Black / Independent Thinker","format":"Independent thinking prompt","title":"Advise a friend","parent":"Tell a short, invented story about a child with a problem (left out of a game, unsure about a choice, stuck on a plan). Do not use a real classmate's name.","morning":"","later":"","twoMoment":false,"child":"If this were your friend, what would you think they should do, and why?","further":"What would you want to know before you advised them?","screen":false,"age":"Better from 9. Keep the story small and ordinary."},{"id":"DD-064","belt":"Black / Independent Thinker","format":"Independent thinking prompt","title":"Your own question","parent":"After today's Daily, hand the lead over. You may suggest \"it can be a noticing, a pattern, or a choice.\" Then follow their question if you can.","morning":"","later":"","twoMoment":false,"child":"What question would you ask our family today?","further":"Why does that question matter to you?","screen":false,"age":"All ages, once they have done a few days of The Thinking Dojo Daily. It is fine if the first try is very small."},{"id":"DD-065","belt":"Black / Independent Thinker","format":"Independent thinking prompt","title":"A choice with no hint","parent":"Give a real, bounded choice (which walk, which story, which job to start) and do not hint at the one you prefer. Live with their reason unless it is unsafe.","morning":"","later":"","twoMoment":false,"child":"What do you choose, and why is that your choice?","further":"If I were not here, would you choose the same thing?","screen":false,"age":"All ages. The adult still holds safety. Independence is in the reason, not in ignoring care."}];
+  var BELTS = [
+    { key: "White", label: "White Belt · Notice", head: "h-white" },
+    { key: "Yellow", label: "Yellow Belt · Pattern", head: "h-yellow" },
+    { key: "Orange", label: "Orange Belt · Choice", head: "h-orange" },
+    { key: "Green", label: "Green Belt · Plan", head: "h-green" },
+    { key: "Blue", label: "Blue Belt · Act", head: "h-blue" },
+    { key: "Brown", label: "Brown Belt · Review", head: "h-brown" },
+    { key: "Black", label: "Black Belt · Independent Thinker", head: "h-black" }
+  ];
+  var START_KEY = "2026-11-30";
+
+  var BY_BELT = {};
+  BANK.forEach(function (item) {
+    var key = item.belt.split(" / ")[0];
+    if (!BY_BELT[key]) BY_BELT[key] = [];
+    BY_BELT[key].push(item);
+  });
+
+  function londonYmd(d) {
+    var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
+    var map = {};
+    parts.forEach(function (p) { map[p.type] = p.value; });
+    return map.year + "-" + map.month + "-" + map.day;
+  }
+
+  function parseKey(key) {
+    var bits = key.split("-");
+    return Date.UTC(+bits[0], +bits[1] - 1, +bits[2]);
+  }
+
+  function dateLabelFromKey(key) {
+    var t = parseKey(key);
+    return new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(t));
+  }
+
+  function dowFromKey(key) {
+    return new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "long" }).format(new Date(parseKey(key)));
+  }
+
+  function keyFromOffset(days) {
+    var t = parseKey(START_KEY) + days * 86400000;
+    var d = new Date(t);
+    var y = d.getUTCFullYear();
+    var m = String(d.getUTCMonth() + 1).padStart(2, "0");
+    var day = String(d.getUTCDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function daysSinceStart(ymd) {
+    return Math.floor((parseKey(ymd) - parseKey(START_KEY)) / 86400000);
+  }
+
+  function chipFor(item) {
+    if (item.twoMoment) return "Two moments";
+    var f = item.format || "";
+    if (f.indexOf("Choice") !== -1) return "A choice";
+    if (f.indexOf("Plan") !== -1) return "A plan";
+    if (f.indexOf("Act") !== -1) return "An action";
+    if (f.indexOf("Review") !== -1) return "A review";
+    if (f.indexOf("Independent") !== -1) return "Independent thinking";
+    if (f.indexOf("Pattern") !== -1) return "A pattern";
+    if (item.screen) return "A picture";
+    return "At home";
+  }
+
+  function decorate(item, ymd) {
+    var beltKey = item.belt.split(" / ")[0];
+    var belt = BELTS.filter(function (b) { return b.key === beltKey; })[0];
+    return Object.assign({}, item, {
+      key: ymd,
+      dateLabel: dateLabelFromKey(ymd),
+      dow: dowFromKey(ymd),
+      beltLabel: belt.label,
+      head: belt.head,
+      chip: chipFor(item)
+    });
+  }
+
+  function itemForDays(days) {
+    var belt = BELTS[((days % 7) + 7) % 7];
+    var pool = BY_BELT[belt.key];
+    var item = pool[Math.floor(days / 7) % pool.length];
+    return decorate(item, keyFromOffset(days));
+  }
+
+  function itemForDate(d) {
+    var ymd = londonYmd(d);
+    return itemForDays(daysSinceStart(ymd));
+  }
+
+  function fillToday(item, opts) {
+    opts = opts || {};
+    var head = document.getElementById("today-belt");
+    head.className = "tcard-head " + item.head;
+    head.textContent = item.beltLabel;
+    document.getElementById("today-date").textContent = item.dateLabel;
+    document.getElementById("today-title").textContent = item.title;
+    document.getElementById("today-parent").textContent = item.parent;
+    document.getElementById("today-child").textContent = item.child;
+    document.getElementById("today-further").textContent = item.further;
+    document.getElementById("today-age").textContent = item.age;
+    document.getElementById("today-meta").innerHTML =
+      '<span class="chip">' + (item.screen ? "On the screen" : "Off the screen") + "</span>" +
+      '<span class="chip">' + item.chip + "</span>";
+
+    var two = document.getElementById("two-moment");
+    var parentBlock = document.getElementById("parent-block");
+    if (item.twoMoment) {
+      document.getElementById("moment-morning").textContent = item.morning;
+      document.getElementById("moment-later").textContent = item.later;
+      two.classList.add("is-visible");
+      parentBlock.classList.add("is-hidden");
+    } else {
+      two.classList.remove("is-visible");
+      parentBlock.classList.remove("is-hidden");
+    }
+
+    var further = document.getElementById("further");
+    var reveal = document.getElementById("reveal-btn");
+    further.classList.remove("is-open");
+    further.hidden = true;
+    reveal.textContent = "Go one step further";
+
+    var sw = document.getElementById("example-twomoment");
+    if (opts.example) {
+      sw.textContent = "Back to today's challenge";
+    } else if (item.id === "DD-003") {
+      sw.textContent = "Back to the usual daily card";
+    } else {
+      sw.textContent = "See a two-moment card: A small surprise to remember";
+    }
+  }
+
+  function renderWeek(todayKey) {
+    var todayDays = daysSinceStart(todayKey);
+    var mondayDays = todayDays - (((todayDays % 7) + 7) % 7);
+    var root = document.getElementById("week-strip");
+    var htmlWeek = "";
+    for (var i = 0; i < 7; i++) {
+      var item = itemForDays(mondayDays + i);
+      var todayClass = item.key === todayKey ? " is-today" : "";
+      htmlWeek += '<article class="day' + todayClass + '">' +
+        '<div class="tcard-head ' + item.head + '">' + item.beltLabel + "</div>" +
+        '<p class="day-name">' + item.dow + "</p>" +
+        '<p class="day-title">' + item.title + "</p>" +
+        '<p class="day-screen">' + (item.screen ? "On the screen" : "Off the screen") + "</p>" +
+        "</article>";
+    }
+    root.innerHTML = htmlWeek;
+  }
+
+  var todayItem = itemForDate(new Date());
+  fillToday(todayItem);
+  renderWeek(todayItem.key);
+
+  var further = document.getElementById("further");
+  var reveal = document.getElementById("reveal-btn");
+  reveal.addEventListener("click", function () {
+    var open = further.classList.toggle("is-open");
+    further.hidden = !open;
+    reveal.textContent = open ? "Hide the next step" : "Go one step further";
+  });
+  document.getElementById("print-btn").addEventListener("click", function () {
+    window.print();
+  });
+
+  var showingExample = false;
+  document.getElementById("example-twomoment").addEventListener("click", function () {
+    if (showingExample || todayItem.id === "DD-003") {
+      showingExample = false;
+      fillToday(todayItem);
+    } else {
+      showingExample = true;
+      var example = BANK.filter(function (it) { return it.id === "DD-003"; })[0];
+      var demo = decorate(example, todayItem.key);
+      demo.dateLabel = "Example two-moment card";
+      fillToday(demo, { example: true });
+    }
+  });
+
+  var dino = document.getElementById("dinosaur");
+  var dinoMsg = document.getElementById("dino-msg");
+  var found = false;
+  function foundDino() {
+    if (found) return;
+    found = true;
+    dino.classList.add("is-found");
+    dino.setAttribute("aria-label", "You noticed the dinosaur");
+    dinoMsg.textContent = "You noticed it.";
+    dinoMsg.className = "notice-msg found";
+  }
+  function stillLooking() {
+    if (found) return;
+    dinoMsg.textContent = "Keep looking.";
+    dinoMsg.className = "notice-msg looking";
+  }
+  dino.addEventListener("click", function (e) {
+    e.stopPropagation();
+    foundDino();
+  });
+  dino.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      foundDino();
+    }
+  });
+  document.getElementById("garden").addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("#dinosaur")) return;
+    stillLooking();
+  });
+
+  var patternMsg = document.getElementById("pattern-msg");
+  var gap = document.getElementById("pattern-gap");
+  document.getElementById("colour-choices").addEventListener("click", function (e) {
+    var btn = e.target.closest(".choice");
+    if (!btn) return;
+    var colour = btn.getAttribute("data-colour");
+    var buttons = document.querySelectorAll("#colour-choices .choice");
+    for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-pressed", "true");
+    if (colour === "orange") {
+      gap.className = "swatch c-orange";
+      gap.textContent = "";
+      var hidden = document.createElement("span");
+      hidden.className = "visually-hidden";
+      hidden.textContent = "Orange";
+      gap.appendChild(hidden);
+      patternMsg.textContent = "That fits the pattern.";
+      patternMsg.className = "notice-msg found";
+    } else {
+      gap.className = "gap";
+      gap.textContent = "?";
+      patternMsg.textContent = "That is a different pattern. Have another look.";
+      patternMsg.className = "notice-msg looking";
+    }
+  });
+})();
+</script>
+<script>window.goatcounter = {path: function(p) { return "/dojo" + p }}</script>
+<script data-goatcounter="https://oi-relay.psiisp.workers.dev/e" async src="/assets/site.js"></script>
+</body>
+</html>
