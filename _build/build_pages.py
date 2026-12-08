@@ -29,8 +29,16 @@ FOUNDER = "Garry Short"
 COMPANY = "Psinamic Ltd"
 COMPANY_NO = "10461403"
 COMPANY_ADDRESS = "71-75 Shelton Street, Covent Garden, London, WC2H 9JQ"
+# The day the licence tiers took effect. Section 7 of the terms grandfathers purchases made
+# before it, so this stays pinned however often the pages change afterwards.
 LEGAL_UPDATED = "2026-12-01"
 LEGAL_UPDATED_HUMAN = "1 December 2026"
+# Each legal page carries its own date, so one can change without moving the other.
+# Terms: the School Licence became a £199 annual subscription on 2 December.
+TERMS_UPDATED = "2026-12-02"
+TERMS_UPDATED_HUMAN = "2 December 2026"
+PRIVACY_UPDATED = "2026-12-08"
+PRIVACY_UPDATED_HUMAN = "8 December 2026"
 COMPANY_LINE = ("The Thinking Dojo is a trading name of %s. Registered in England and Wales, "
                 "company number %s. Registered office: %s." % (COMPANY, COMPANY_NO, COMPANY_ADDRESS))
 
@@ -157,6 +165,19 @@ footer{padding-block:36px 44px;border-top:1px solid var(--line)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--ink-3);font-size:14.5px}
 .foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
 .foot-legal{flex-basis:100%;font-size:13.5px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.signup{background:var(--card);border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:clamp(24px,3.4vw,34px)}
+.signup h2{font-size:clamp(24px,2.8vw,30px);margin:0 0 8px}
+.signup p{color:var(--ink-2);max-width:42em;margin:0}
+.signup-form{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.signup-form input[type=email]{flex:1 1 260px;min-width:0;font:inherit;font-size:16px;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:14px 20px}
+.signup-form input[type=email]:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.signup-form .btn{flex:0 0 auto}
+.signup-note{margin-top:14px;font-size:14.5px}
+.signup-note a{color:var(--ink-2)}
+.print-line{color:var(--ink-2);font-size:15.5px;margin:0}
+@media (max-width:520px){ .signup-form .btn{width:100%;justify-content:center} }
 .foot-links a{font-weight:600;color:var(--ink-2);padding:8px 0}
 .badge{display:inline-flex;align-items:center;background:#1B2340;color:#fff;font-weight:700;font-size:13px;padding:6px 11px;border-radius:6px;text-decoration:none}
 .badge em{color:#E4B84A;font-style:italic}
@@ -168,6 +189,7 @@ footer{padding-block:36px 44px;border-top:1px solid var(--line)}
   .deck{grid-template-columns:1fr 1fr;gap:14pt}
   .deck .tcard{transform:none!important;box-shadow:none;border:1.5pt dashed #777;break-inside:avoid}
   .tcard-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-line{font-size:11pt;padding-top:10pt}
 }
 """
 
@@ -265,6 +287,27 @@ def page(path, title, description, body, depth, current="", jsonld=None, og_type
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(doc)
     return url
+
+
+def signup(up):
+    """The free-cards email sign-up. Posts straight to Kit: no script, no tracking,
+    nothing kept on this site. Kit sends the confirmation email (double opt-in)."""
+    return """
+<section class="section no-print" aria-labelledby="signup-h">
+  <div class="wrap">
+    <div class="signup">
+      <h2 id="signup-h">Free thinking cards for parents and teachers</h2>
+      <p>For parents and teachers of children aged 7 to 13. Sign-up is for adults only.</p>
+      <form class="signup-form" action="https://app.kit.com/forms/10301331/subscriptions" method="post">
+        <label class="sr-only" for="signup-email">Email address</label>
+        <input id="signup-email" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">
+        <input type="hidden" name="fields[source]" value="dojo">
+        <button class="btn btn-primary" type="submit">Send me the free cards</button>
+      </form>
+      <p class="signup-note"><a href="%sprivacy/">How we handle your email address</a></p>
+    </div>
+  </div>
+</section>""" % up
 
 
 def band(up, heading="Try it tonight with seven free cards.",
@@ -792,8 +835,9 @@ def build_articles():
     <h2>Keep reading</h2>
     <div class="rows">{nxt}</div>
   </div>
-</section>""".format(who=who, title=a["title"], lede=a["lede"], date=a.get("date_human", PUBLISHED_HUMAN), body=body_html,
-                    card=tcard(a["belt"]), up=up, band=band(up), nxt=nxt)
+</section>
+{signup}""".format(who=who, title=a["title"], lede=a["lede"], date=a.get("date_human", PUBLISHED_HUMAN), body=body_html,
+                    card=tcard(a["belt"]), up=up, band=band(up), nxt=nxt, signup=signup(up))
         url = BASE + "articles/" + a["slug"] + "/"
         ld = [{
             "@context": "https://schema.org", "@type": "Article",
@@ -839,7 +883,8 @@ def build_hub():
     </div>
   </section>
 </div>
-{band}""".format(parents=rows("parents"), teachers=rows("teachers"), d0=dot(0), d4=dot(4), band=band("../"))
+{signup}
+{band}""".format(parents=rows("parents"), teachers=rows("teachers"), d0=dot(0), d4=dot(4), signup=signup("../"), band=band("../"))
     return page("articles", "Articles for parents and teachers",
                 "Short, practical articles on helping children aged 7 to 13 think for themselves: what to ask, when to ask it, and what to avoid.",
                 body, 1, "articles", extra_head=FEED_LINK)
@@ -994,7 +1039,8 @@ def build_teachers():
     </div>
   </aside>
 </div>
-{band}""".format(card=tcard(5), email=EMAIL, band=band("../", "Try a week of it with seven free cards.", "One question from every belt. Print them for the board or the book corner."))
+{signup}
+{band}""".format(card=tcard(5), email=EMAIL, signup=signup("../"), band=band("../", "Try a week of it with seven free cards.", "One question from every belt. Print them for the board or the book corner."))
     return page("teachers", "The Thinking Dojo in the classroom",
                 "How teachers of ages 7 to 13 can use the Thinking Dojo’s seven thinking skills as five-minute starters, before projects and after tests.",
                 body, 1, "teachers")
@@ -1026,6 +1072,7 @@ def build_free_cards():
   <p style="margin-top:28px;color:var(--ink-2);max-width:40em">These seven are a taster. The full system has a card pack for each belt, a workbook, a story series and the Thinking Progress Chart.</p>
   <p style="margin-top:14px;color:var(--ink-2);max-width:40em">One-page sets for dates in the school year: <a href="anti-bullying-week/">Anti-Bullying Week</a>, <a href="childrens-mental-health-week/">Children’s Mental Health Week</a> and <a href="safer-internet-day/">Safer Internet Day</a>.</p>
 </div>
+{signup}
 <section class="band no-print">
   <div class="wrap band-inner">
     <div>
@@ -1037,7 +1084,7 @@ def build_free_cards():
       <a class="btn btn-ghost" href="../articles/">Read the articles</a>
     </div>
   </div>
-</section>""".format(deck=deck)
+</section>""".format(deck=deck, signup=signup("../"))
     return page("free-cards", "Seven free thinking cards for children aged 7 to 13",
                 "Print seven free thinking cards, one from each belt of the Thinking Dojo. One question each, to ask at dinner or in the car.",
                 body, 1, "free-cards")
@@ -1112,6 +1159,9 @@ def build_event_sheets():
 </section>
 <div class="wrap" style="padding-block:clamp(28px,4vw,48px)">
   <div class="deck">{deck}</div>
+</div>
+<div class="wrap" style="padding-bottom:clamp(20px,3vw,34px)">
+  <p class="print-line">Free thinking cards for parents and teachers: <a href="../">thinkingdojo.co.uk/free-cards/</a></p>
 </div>
 <div class="wrap no-print" style="padding-bottom:clamp(48px,7vw,88px)">
   <h2 style="font-size:clamp(26px,3.2vw,36px);margin-bottom:20px">How to use them</h2>
@@ -1207,13 +1257,28 @@ def build_privacy():
          "page requested and the time. These keep the site running and secure, and we do not use them to identify "
          "anyone. Our lawful basis is our legitimate interest in a working, safe website.</li></ul>"
          "<p>We never see or store your card details.</p>"),
+        ("Free email lists",
+         "<p>You never need to give an email address to use this website. Joining a free list is always "
+         "optional.</p>"
+         "<p>When you enter your address we send one confirmation email. You are added to the list only if you "
+         "click the link in it.</p>"
+         "<p>We keep your email address, which list you joined, the page you joined from, and the date. We use "
+         "them only to send that list\u2019s emails. Our lawful basis is your consent, which you can withdraw at "
+         "any time.</p>"
+         "<p>Joining one list does not add you to any other.</p>"
+         "<p>Every email has an unsubscribe link that works immediately. After you unsubscribe we keep only your "
+         "address on a suppression list, so that we do not email you again by mistake.</p>"
+         "<p>Kit stores the free lists and sends their emails on our behalf.</p>"
+         "<p>The free cards list is for adults only: parents and teachers of children aged 7 to 13. We never ask "
+         "for, or keep, a child\u2019s details.</p>"),
         ("Who else handles information",
          "<ul><li><strong>Checkout partners:</strong> Lemon Squeezy and Stripe. They take payment, handle tax and send "
          "receipts under their own privacy policies. Checkout happens on their pages, which may use their own cookies.</li>"
          "<li><strong>Web host:</strong> GitHub, which hosts this website.</li>"
          "<li><strong>Visit counting:</strong> GoatCounter, reached through a relay we run on Cloudflare.</li>"
          "<li><strong>Fonts:</strong> Google Fonts.</li>"
-         "<li><strong>Email provider:</strong> the company that runs our mailbox.</li></ul>"
+         "<li><strong>Email provider:</strong> the company that runs our mailbox.</li>"
+         "<li><strong>Free email lists:</strong> Kit (Kit Inc.), which stores the lists and sends their emails.</li></ul>"
          "<p>Some of these companies are based in, or store information in, the United States. Where information leaves "
          "the UK, it is protected by safeguards approved under UK law.</p>"
          "<p>We never sell personal information, and we never share it for advertising.</p>"),
@@ -1241,7 +1306,7 @@ def build_privacy():
                       "What the Thinking Dojo website collects and what it doesn\u2019t: no accounts, no advertising "
                       "trackers, and Coach Engine answers that never leave your device.",
                       "What this website collects, and what it doesn\u2019t.", sections,
-                      date=LEGAL_UPDATED_HUMAN)
+                      date=PRIVACY_UPDATED_HUMAN)
 def build_terms():
     mail = '<a href="mailto:%s">%s</a>' % (EMAIL, EMAIL)
     sections = [
@@ -1354,7 +1419,7 @@ def build_terms():
                       "The terms for buying and using the Thinking Dojo: what your licence covers at home, in one "
                       "classroom or across a school, delivery, refunds and your legal rights.",
                       "What your licence covers, and what to do if something is wrong.", sections,
-                      date=LEGAL_UPDATED_HUMAN)
+                      date=TERMS_UPDATED_HUMAN)
 
 # ---------------------------------------------------------------- homepage and sitemap
 
@@ -1442,8 +1507,8 @@ def patch_home():
 
 # Pages added or changed after the first publication date carry their own date here.
 LASTMOD = {
-    "privacy/": LEGAL_UPDATED,
-    "terms/": LEGAL_UPDATED,
+    "privacy/": PRIVACY_UPDATED,
+    "terms/": TERMS_UPDATED,
     "daily/": DAILY_PUBLISHED,
     "articles/": "2026-11-16",
     "articles/three-questions-for-anti-bullying-week/": "2026-11-16",
